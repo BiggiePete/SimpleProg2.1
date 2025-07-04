@@ -1,4 +1,4 @@
-23830241027641131
+23838991959685044
 Audio_Module
 Reverb_BTDR-1H
 Digital Reverberation Unit, http://www.belton.co.kr/inc/downfile.php?seq=17&file=pdf (footprint from http://www.uk-electronic.de/PDF/BTDR-1.pdf)
@@ -96704,6 +96704,41 @@ Varistor VF
 0
 2
 2
+lib
+CRYSTAL-SMD_4P-L3.2-W2.5-BL
+
+
+0
+4
+4
+lib
+LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL
+
+
+0
+48
+48
+lib
+SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
+
+
+0
+3
+3
+lib
+SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR
+
+
+0
+5
+5
+lib
+SW-TH_K3-2268D-F1
+
+
+0
+12
+12
 lib
 USB-A-SMD_U217-041N-4BV81
 
