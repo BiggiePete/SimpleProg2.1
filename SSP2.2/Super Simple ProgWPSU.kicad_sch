@@ -2866,184 +2866,6 @@
 				)
 			)
 		)
-		(symbol "lib:U217-04XN-XXR84"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "USB"
-				(at 0 10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "U217-04XN-XXR84"
-				(at 0 -10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "lib:USB-A-SMD_U217-041N-4BV81"
-				(at 0 -12.7 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "https://lcsc.com/product-detail/USB-Connectors_XKB-Enterprise-U217-04XN-XXR84_C319178.html"
-				(at 0 -15.24 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "LCSC Part" "C319178"
-				(at 0 -17.78 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "U217-04XN-XXR84_0_1"
-				(rectangle
-					(start -5.08 0)
-					(end 7.62 -7.62)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin unspecified line
-					(at 5.08 5.08 270)
-					(length 5.08)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 2.54 5.08 270)
-					(length 5.08)
-					(name "D-"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 0 5.08 270)
-					(length 5.08)
-					(name "D+"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -2.54 5.08 270)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at -10.16 -5.08 0)
-					(length 5.08)
-					(name "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 12.7 -5.08 180)
-					(length 5.08)
-					(name "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-		)
 		(symbol "maxkicad:TTprog"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -3861,16 +3683,6 @@
 	)
 	(wire
 		(pts
-			(xy 163.83 176.53) (xy 158.75 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2918a212-8fb9-4cd6-b6e6-4948df14bdb5")
-	)
-	(wire
-		(pts
 			(xy 270.51 41.91) (xy 274.32 41.91)
 		)
 		(stroke
@@ -3961,6 +3773,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 107.95) (xy 195.58 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41be3efc-65b1-4268-9eab-77d528613e93")
+	)
+	(wire
+		(pts
 			(xy 224.79 80.01) (xy 228.6 80.01)
 		)
 		(stroke
@@ -3988,6 +3810,16 @@
 			(type default)
 		)
 		(uuid "4dffa0e1-66ee-4464-a7f8-731de335fa9e")
+	)
+	(wire
+		(pts
+			(xy 182.88 163.83) (xy 173.99 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51a5b566-f645-4004-891d-963511e75eba")
 	)
 	(wire
 		(pts
@@ -4271,16 +4103,6 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 176.53) (xy 151.13 176.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d12d25b3-c336-499e-8d2a-5ea55df09c24")
-	)
-	(wire
-		(pts
 			(xy 15.24 67.31) (xy 25.4 67.31)
 		)
 		(stroke
@@ -4328,6 +4150,26 @@
 			(type default)
 		)
 		(uuid "e72bbcd2-4789-48a5-ac1a-fa90d167f7fa")
+	)
+	(wire
+		(pts
+			(xy 203.2 110.49) (xy 195.58 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec17654a-2922-4bc5-9485-cbdcc970cf74")
+	)
+	(wire
+		(pts
+			(xy 182.88 161.29) (xy 173.99 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eca13b40-ca9f-4082-8ad0-b505194cf694")
 	)
 	(wire
 		(pts
@@ -6131,6 +5973,28 @@
 		)
 		(uuid "114e59f6-e939-4172-bafe-a44fc5c1e7d4")
 	)
+	(label "XOT"
+		(at 45.72 181.61 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2f92e0e4-4313-4ed5-9799-a513f08ae8f2")
+	)
+	(label "D1+"
+		(at 182.88 161.29 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "321b17e1-9b38-4ad9-8f20-70bd0713a816")
+	)
 	(label "TRST"
 		(at 48.26 19.05 180)
 		(fields_autoplaced yes)
@@ -6152,6 +6016,17 @@
 			(justify left bottom)
 		)
 		(uuid "4a954cc9-7b1f-4c8b-b985-5ff6c6a4dad3")
+	)
+	(label "D1-"
+		(at 203.2 110.49 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "506f526a-c9df-414a-8b54-4c3630973896")
 	)
 	(label "DETECT"
 		(at 12.7 24.13 0)
@@ -6175,6 +6050,28 @@
 		)
 		(uuid "5a3bc86c-678e-4759-8191-a1977b46c152")
 	)
+	(label "XIN"
+		(at 20.32 186.69 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6206eb07-3a24-4b2c-9c0f-522af21c8087")
+	)
+	(label "D1+"
+		(at 203.2 107.95 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7562620a-c213-417d-8950-665abe68eb5e")
+	)
 	(label "SWDIO"
 		(at 212.09 105.41 180)
 		(fields_autoplaced yes)
@@ -6185,6 +6082,39 @@
 			(justify right bottom)
 		)
 		(uuid "99589dcb-e58f-4d38-877d-de92afde4cc2")
+	)
+	(label "XOT"
+		(at 88.9 82.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9a5252f0-c422-4a2b-a7b7-4df500011978")
+	)
+	(label "XIN"
+		(at 88.9 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a946d74d-b698-4097-b2b2-b30fbac81fee")
+	)
+	(label "D1-"
+		(at 182.88 163.83 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a9b501ff-1e29-4050-80fa-d4392e47a1f9")
 	)
 	(label "SWCLK"
 		(at 212.09 97.79 180)
@@ -6428,28 +6358,6 @@
 			)
 		)
 	)
-	(global_label "XOT"
-		(shape input)
-		(at 88.9 82.55 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2cf0045f-edca-4306-99b2-0ea359725c7c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 82.4072 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "RX"
 		(shape input)
 		(at 88.9 100.33 180)
@@ -6490,28 +6398,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "XIN"
-		(shape input)
-		(at 88.9 80.01 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3df9d559-cf7a-43b5-af39-180a2cf6d96a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 82.77 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 				(hide yes)
 			)
 		)
@@ -6560,29 +6446,7 @@
 			)
 		)
 	)
-	(global_label "XIN"
-		(shape input)
-		(at 20.32 186.69 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4392c52d-b8cd-4a2a-a433-6c9a05346bef")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 14.19 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D+"
+	(global_label "D1+"
 		(shape bidirectional)
 		(at 271.78 163.83 0)
 		(fields_autoplaced yes)
@@ -6594,7 +6458,7 @@
 		)
 		(uuid "4b287af4-fb91-4c54-b9c2-40b133824dbf")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 278.7189 163.83 0)
+			(at 279.9284 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6758,50 +6622,6 @@
 			)
 		)
 	)
-	(global_label "D-"
-		(shape bidirectional)
-		(at 195.58 110.49 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a5ad1936-3909-425d-9189-06008b02d498")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.5189 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D+"
-		(shape bidirectional)
-		(at 195.58 107.95 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ab4f00ec-d18a-4bd7-9085-b22e594aa5df")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.5189 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "T_SWCLK"
 		(shape input)
 		(at 213.36 125.73 0)
@@ -6815,28 +6635,6 @@
 		(uuid "c49bab9b-08d8-41f5-84b3-c29d78731cd2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 224.5094 125.73 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "XOT"
-		(shape input)
-		(at 45.72 181.61 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c7808f21-1e08-47f8-9ffd-c7efe74f13f2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 52.2128 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6890,7 +6688,7 @@
 			)
 		)
 	)
-	(global_label "D+"
+	(global_label "D1+"
 		(shape bidirectional)
 		(at 264.16 163.83 180)
 		(fields_autoplaced yes)
@@ -6902,7 +6700,7 @@
 		)
 		(uuid "ce1204ae-f488-4797-9114-ffbe5053d3ff")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 257.2211 163.83 0)
+			(at 256.0116 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6934,28 +6732,6 @@
 			)
 		)
 	)
-	(global_label "D+"
-		(shape bidirectional)
-		(at 153.67 176.53 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d27fbe66-88b5-413e-8c3c-fe12df74188c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 153.67 169.5911 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
 	(global_label "T_SWCLK"
 		(shape input)
 		(at 88.9 105.41 180)
@@ -6974,28 +6750,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "D-"
-		(shape bidirectional)
-		(at 156.21 176.53 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "fc27162a-7e36-4c73-a6d2-16dd2a66f352")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 156.21 169.5911 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 				(hide yes)
 			)
 		)
@@ -7221,72 +6975,6 @@
 			(project "Super Simple Prog"
 				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
 					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 143.51 186.69 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "083ec9b2-ab1d-47b7-af69-a50d20245b8e")
-		(property "Reference" "#PWR02"
-			(at 143.51 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 143.51 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 143.51 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 143.51 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 143.51 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "50695d79-1796-498f-8dda-5879fe1fcdc2")
-		)
-		(instances
-			(project "Super Simple Prog"
-				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
-					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -7804,72 +7492,6 @@
 			(project "Super Simple Prog"
 				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
 					(reference "C10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:VCC")
-		(at 163.83 176.53 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "293cf431-0886-43ee-8b8d-37b1822c2a39")
-		(property "Reference" "#PWR04"
-			(at 163.83 180.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "5V"
-			(at 163.83 171.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 163.83 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 163.83 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 163.83 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5b52ff3b-70ea-4875-9f90-6a2b5d65dfaf")
-		)
-		(instances
-			(project ""
-				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
-					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -9176,72 +8798,6 @@
 			(project ""
 				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
 					(reference "R8")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 146.05 176.53 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6c89a5cf-90f1-452d-8665-00032ba055fd")
-		(property "Reference" "#PWR03"
-			(at 146.05 182.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 146.05 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 146.05 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 146.05 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 146.05 176.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "abe66114-131d-46b0-abda-16f5e45849e3")
-		)
-		(instances
-			(project "Super Simple Prog"
-				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
-					(reference "#PWR03")
 					(unit 1)
 				)
 			)
@@ -10683,95 +10239,6 @@
 		)
 	)
 	(symbol
-		(lib_id "lib:U217-04XN-XXR84")
-		(at 153.67 181.61 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a1c86aaf-839f-41e4-b519-6dbc21945710")
-		(property "Reference" "USB1"
-			(at 154.94 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "U217-04XN-XXR84"
-			(at 154.94 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "lib:USB-A-SMD_U217-041N-4BV81"
-			(at 153.67 194.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://lcsc.com/product-detail/USB-Connectors_XKB-Enterprise-U217-04XN-XXR84_C319178.html"
-			(at 153.67 196.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 153.67 181.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC Part" "C319178"
-			(at 153.67 199.39 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "fc5c0981-8a8b-4faa-bddf-97766b262ef1")
-		)
-		(pin "3"
-			(uuid "f1f1a0be-1d47-4e8a-bca6-e6e105c50db4")
-		)
-		(pin "4"
-			(uuid "73c8f6fc-e655-4235-8a39-cf531bda93c3")
-		)
-		(pin "2"
-			(uuid "ebef26db-78f2-456a-90e4-085c329095c4")
-		)
-		(pin "5"
-			(uuid "3d5ffa1f-5b41-4bdf-b196-071f9602ed2d")
-		)
-		(pin "6"
-			(uuid "0f91fd3b-1c22-4dd7-ba08-dbc044ccd06d")
-		)
-		(instances
-			(project ""
-				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
-					(reference "USB1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VCC")
 		(at 124.46 157.48 270)
 		(unit 1)
@@ -10833,72 +10300,6 @@
 			(project "Super Simple Prog"
 				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
 					(reference "#PWR036")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 166.37 186.69 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a8c25785-35e9-4324-b1c8-34632dfcb713")
-		(property "Reference" "#PWR01"
-			(at 166.37 193.04 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 166.37 191.77 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 166.37 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 166.37 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 166.37 186.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0c49dad2-a8a8-4003-b99c-101004f63763")
-		)
-		(instances
-			(project ""
-				(path "/30f99583-fafb-404c-94f3-8a7a9cad4a54"
-					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -12695,7 +12096,7 @@
 		)
 	)
 	(sheet
-		(at 25.4 114.3)
+		(at 152.4 157.48)
 		(size 21.59 17.78)
 		(fields_autoplaced yes)
 		(stroke
@@ -12707,7 +12108,7 @@
 		)
 		(uuid "70f0d85c-e0e6-4a82-a1d9-6751df0234b7")
 		(property "Sheetname" "PSU"
-			(at 25.4 113.5884 0)
+			(at 152.4 156.7684 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12716,13 +12117,33 @@
 			)
 		)
 		(property "Sheetfile" "PSU.kicad_sch"
-			(at 25.4 132.6646 0)
+			(at 152.4 175.8446 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left top)
 			)
+		)
+		(pin "D1-" bidirectional
+			(at 173.99 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+			(uuid "dc251a58-6bbc-4bfb-bbb4-b1e19e331a0d")
+		)
+		(pin "D1+" bidirectional
+			(at 173.99 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+			(uuid "5e5f8609-98f1-4219-93b2-d928fa9d18b5")
 		)
 		(instances
 			(project "Super Simple ProgWPSU"
