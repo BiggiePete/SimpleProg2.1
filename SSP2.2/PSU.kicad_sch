@@ -3717,6 +3717,17 @@
 		)
 		(uuid "ffd7b9d4-f7b3-430a-8439-c6267603c353")
 	)
+	(text "Finish The following:\nPower generation\nPower reading\nUSB communication\nFormatting"
+		(exclude_from_sim no)
+		(at 43.688 -1.27 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "5547c8af-1972-497e-91b9-658f1ed44a76")
+	)
 	(label "SWCLK"
 		(at 260.35 58.42 0)
 		(fields_autoplaced yes)

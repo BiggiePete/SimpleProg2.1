@@ -2,599 +2,719 @@
   (version 20211014)
   (generator https://github.com/uPesy/easyeda2kicad.py)
   (symbol "TPLP5907MFX-3.3"
-    (in_bom yes)
-    (on_board yes)
-    (property
-      "Reference"
-      "U"
-      (id 0)
-      (at 0 7.62 0)
-      (effects (font (size 1.27 1.27) ) )
+    (in_bom yes
+      (property "Reference" "U" (at 0.0 0.0 0)
+      (property "Value" "VALUE" (at 0.0 -2.54 0)
+      (effects (font (size 1.27 1.27)))
     )
-    (property
-      "Value"
-      "TPLP5907MFX-3.3"
-      (id 1)
-      (at 0 -7.62 0)
-      (effects (font (size 1.27 1.27) ) )
+    (effects (font (size 1.27 1.27)))
+  ))
+  (on_board yes)
+  (property
+    "Reference"
+    "U"
+    (id 0)
+    (at 0 7.62 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "TPLP5907MFX-3.3"
+    (id 1)
+    (at 0 -7.62 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR"
+    (id 2)
+    (at 0 -10.16 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C5370990"
+    (id 5)
+    (at 0 -12.70 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "TPLP5907MFX-3.3_0_1"
+    (rectangle
+      (start -7.62 5.08)
+      (end 7.62 -5.08)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type background))
     )
-    (property
-      "Footprint"
-      "lib:SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR"
-      (id 2)
-      (at 0 -10.16 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (circle
+      (center -6.35 3.81)
+      (radius 0.38)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "LCSC Part"
-      "C5370990"
-      (id 5)
-      (at 0 -12.70 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -10.16 2.54 0)
+      (length 2.54)
+      (name "VIN" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
     )
-    (symbol "TPLP5907MFX-3.3_0_1"
-      (rectangle
-        (start -7.62 5.08)
-        (end 7.62 -5.08)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type background))
-      )
-      (circle
-        (center -6.35 3.81)
-        (radius 0.38)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (pin unspecified line
-        (at -10.16 2.54 0)
-        (length 2.54)
-        (name "VIN" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -10.16 -0.00 0)
-        (length 2.54)
-        (name "GND" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -10.16 -2.54 0)
-        (length 2.54)
-        (name "EN" (effects (font (size 1.27 1.27))))
-        (number "3" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 10.16 -2.54 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "4" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 10.16 2.54 180)
-        (length 2.54)
-        (name "VOUT" (effects (font (size 1.27 1.27))))
-        (number "5" (effects (font (size 1.27 1.27))))
-      )
+    (pin unspecified line
+      (at -10.16 -0.00 0)
+      (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -10.16 -2.54 0)
+      (length 2.54)
+      (name "EN" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 10.16 -2.54 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 10.16 2.54 180)
+      (length 2.54)
+      (name "VOUT" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
     )
   )
-  (symbol "S9013J3"
-    (in_bom yes)
-    (on_board yes)
-    (property
-      "Reference"
-      "Q"
-      (id 0)
-      (at 0 10.16 0)
-      (effects (font (size 1.27 1.27) ) )
+)
+(symbol "S9013J3"
+  (in_bom yes)
+  (on_board yes)
+  (property
+    "Reference"
+    "Q"
+    (id 0)
+    (at 0 10.16 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "S9013 J3"
+    (id 1)
+    (at 0 -10.16 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
+    (id 2)
+    (at 0 -12.70 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "Datasheet"
+    "https://lcsc.com/product-detail/Transistors-NPN-PNP_S9013-J3-200-350_C6749.html"
+    (id 3)
+    (at 0 -15.24 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C6749"
+    (id 5)
+    (at 0 -17.78 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "S9013J3_0_1"
+    (polyline
+      (pts
+        (xy 2.54 2.54) (xy 0.00 0.76)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Value"
-      "S9013 J3"
-      (id 1)
-      (at 0 -10.16 0)
-      (effects (font (size 1.27 1.27) ) )
+    (polyline
+      (pts
+        (xy 0.00 -0.76) (xy 2.54 -2.54)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Footprint"
-      "lib:SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR"
-      (id 2)
-      (at 0 -12.70 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (polyline
+      (pts
+        (xy 0.00 2.29) (xy 0.00 -2.29)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Datasheet"
-      "https://lcsc.com/product-detail/Transistors-NPN-PNP_S9013-J3-200-350_C6749.html"
-      (id 3)
-      (at 0 -15.24 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (polyline
+      (pts
+        (xy 2.54 -2.54) (xy 1.78 -1.27) (xy 1.02 -2.29) (xy 2.54 -2.54)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type background))
     )
-    (property
-      "LCSC Part"
-      "C6749"
-      (id 5)
-      (at 0 -17.78 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at 2.54 5.08 270)
+      (length 2.54)
+      (name "C" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
     )
-    (symbol "S9013J3_0_1"
-      (polyline
-        (pts
-          (xy 2.54 2.54) (xy 0.00 0.76)
-        )
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0.00 -0.76) (xy 2.54 -2.54)
-        )
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 0.00 2.29) (xy 0.00 -2.29)
-        )
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (polyline
-        (pts
-          (xy 2.54 -2.54) (xy 1.78 -1.27) (xy 1.02 -2.29) (xy 2.54 -2.54)
-        )
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type background))
-      )
-      (pin unspecified line
-        (at 2.54 5.08 270)
-        (length 2.54)
-        (name "C" (effects (font (size 1.27 1.27))))
-        (number "3" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -2.54 -0.00 0)
-        (length 2.54)
-        (name "B" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 2.54 -5.08 90)
-        (length 2.54)
-        (name "E" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
+    (pin unspecified line
+      (at -2.54 -0.00 0)
+      (length 2.54)
+      (name "B" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 2.54 -5.08 90)
+      (length 2.54)
+      (name "E" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
     )
   )
-  (symbol "BX-IDC2.54-2-5PWZ"
-    (in_bom yes)
-    (on_board yes)
-    (property
-      "Reference"
-      "U"
-      (id 0)
-      (at 0 10.16 0)
-      (effects (font (size 1.27 1.27) ) )
+)
+(symbol "BX-IDC2.54-2-5PWZ"
+  (in_bom yes)
+  (on_board yes)
+  (property
+    "Reference"
+    "U"
+    (id 0)
+    (at 0 10.16 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "BX-IDC2.54-2-5PWZ"
+    (id 1)
+    (at 0 -10.16 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:CONN-TH_10P-P2.54_3020-10-0200-00"
+    (id 2)
+    (at 0 -12.70 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C18078189"
+    (id 5)
+    (at 0 -15.24 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "BX-IDC2.54-2-5PWZ_0_1"
+    (rectangle
+      (start -3.81 7.62)
+      (end 3.81 -7.62)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type background))
     )
-    (property
-      "Value"
-      "BX-IDC2.54-2-5PWZ"
-      (id 1)
-      (at 0 -10.16 0)
-      (effects (font (size 1.27 1.27) ) )
+    (circle
+      (center -2.54 6.35)
+      (radius 0.38)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Footprint"
-      "lib:CONN-TH_10P-P2.54_3020-10-0200-00"
-      (id 2)
-      (at 0 -12.70 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -6.35 5.08 0)
+      (length 2.54)
+      (name "1" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
     )
-    (property
-      "LCSC Part"
-      "C18078189"
-      (id 5)
-      (at 0 -15.24 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at 6.35 -5.08 180)
+      (length 2.54)
+      (name "10" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
     )
-    (symbol "BX-IDC2.54-2-5PWZ_0_1"
-      (rectangle
-        (start -3.81 7.62)
-        (end 3.81 -7.62)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type background))
-      )
-      (circle
-        (center -2.54 6.35)
-        (radius 0.38)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (pin unspecified line
-        (at -6.35 5.08 0)
-        (length 2.54)
-        (name "1" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 6.35 -5.08 180)
-        (length 2.54)
-        (name "10" (effects (font (size 1.27 1.27))))
-        (number "10" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -6.35 2.54 0)
-        (length 2.54)
-        (name "3" (effects (font (size 1.27 1.27))))
-        (number "3" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 6.35 -2.54 180)
-        (length 2.54)
-        (name "8" (effects (font (size 1.27 1.27))))
-        (number "8" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -6.35 -0.00 0)
-        (length 2.54)
-        (name "5" (effects (font (size 1.27 1.27))))
-        (number "5" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 6.35 -0.00 180)
-        (length 2.54)
-        (name "6" (effects (font (size 1.27 1.27))))
-        (number "6" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -6.35 -2.54 0)
-        (length 2.54)
-        (name "7" (effects (font (size 1.27 1.27))))
-        (number "7" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 6.35 2.54 180)
-        (length 2.54)
-        (name "4" (effects (font (size 1.27 1.27))))
-        (number "4" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -6.35 -5.08 0)
-        (length 2.54)
-        (name "9" (effects (font (size 1.27 1.27))))
-        (number "9" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 6.35 5.08 180)
-        (length 2.54)
-        (name "2" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
+    (pin unspecified line
+      (at -6.35 2.54 0)
+      (length 2.54)
+      (name "3" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 6.35 -2.54 180)
+      (length 2.54)
+      (name "8" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -6.35 -0.00 0)
+      (length 2.54)
+      (name "5" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 6.35 -0.00 180)
+      (length 2.54)
+      (name "6" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -6.35 -2.54 0)
+      (length 2.54)
+      (name "7" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 6.35 2.54 180)
+      (length 2.54)
+      (name "4" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -6.35 -5.08 0)
+      (length 2.54)
+      (name "9" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 6.35 5.08 180)
+      (length 2.54)
+      (name "2" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
     )
   )
-  (symbol "CH334P"
-    (in_bom yes)
-    (on_board yes)
-    (property
-      "Reference"
-      "U"
-      (id 0)
-      (at 0 19.05 0)
-      (effects (font (size 1.27 1.27) ) )
+)
+(symbol "CH334P"
+  (in_bom yes)
+  (on_board yes)
+  (property
+    "Reference"
+    "U"
+    (id 0)
+    (at 0 19.05 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "CH334P"
+    (id 1)
+    (at 0 -15.24 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:QFN-16_L3.0-W3.0-P0.50-BL-EP1.7"
+    (id 2)
+    (at 0 -17.78 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C5373042"
+    (id 5)
+    (at 0 -20.32 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "CH334P_0_1"
+    (rectangle
+      (start -12.70 11.43)
+      (end 12.70 -13.97)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type background))
     )
-    (property
-      "Value"
-      "CH334P"
-      (id 1)
-      (at 0 -15.24 0)
-      (effects (font (size 1.27 1.27) ) )
+    (circle
+      (center -11.43 10.16)
+      (radius 0.38)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Footprint"
-      "lib:QFN-16_L3.0-W3.0-P0.50-BL-EP1.7"
-      (id 2)
-      (at 0 -17.78 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -15.24 -10.16 0)
+      (length 2.54)
+      (name "DP2" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
     )
-    (property
-      "LCSC Part"
-      "C5373042"
-      (id 5)
-      (at 0 -20.32 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -15.24 -5.08 0)
+      (length 2.54)
+      (name "DP3" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
     )
-    (symbol "CH334P_0_1"
-      (rectangle
-        (start -12.70 11.43)
-        (end 12.70 -13.97)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type background))
-      )
-      (circle
-        (center -11.43 10.16)
-        (radius 0.38)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (pin unspecified line
-        (at -15.24 -10.16 0)
-        (length 2.54)
-        (name "DP2" (effects (font (size 1.27 1.27))))
-        (number "8" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 -5.08 0)
-        (length 2.54)
-        (name "DP3" (effects (font (size 1.27 1.27))))
-        (number "6" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 -7.62 0)
-        (length 2.54)
-        (name "DM2" (effects (font (size 1.27 1.27))))
-        (number "7" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 -0.00 0)
-        (length 2.54)
-        (name "DP4" (effects (font (size 1.27 1.27))))
-        (number "4" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 -2.54 0)
-        (length 2.54)
-        (name "DM3" (effects (font (size 1.27 1.27))))
-        (number "5" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 2.54 0)
-        (length 2.54)
-        (name "DM4" (effects (font (size 1.27 1.27))))
-        (number "3" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 5.08 0)
-        (length 2.54)
-        (name "XI" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -15.24 7.62 0)
-        (length 2.54)
-        (name "XO" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 0.00 13.97 270)
-        (length 2.54)
-        (name "GND" (effects (font (size 1.27 1.27))))
-        (number "17" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 7.62 180)
-        (length 2.54)
-        (name "VDD33" (effects (font (size 1.27 1.27))))
-        (number "16" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 5.08 180)
-        (length 2.54)
-        (name "V5" (effects (font (size 1.27 1.27))))
-        (number "15" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 2.54 180)
-        (length 2.54)
-        (name "PGANG" (effects (font (size 1.27 1.27))))
-        (number "14" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 -0.00 180)
-        (length 2.54)
-        (name "~{RESET}/CDP" (effects (font (size 1.27 1.27))))
-        (number "13" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 -2.54 180)
-        (length 2.54)
-        (name "DPU" (effects (font (size 1.27 1.27))))
-        (number "12" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 -5.08 180)
-        (length 2.54)
-        (name "DMU" (effects (font (size 1.27 1.27))))
-        (number "11" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 -7.62 180)
-        (length 2.54)
-        (name "DP1" (effects (font (size 1.27 1.27))))
-        (number "10" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 15.24 -10.16 180)
-        (length 2.54)
-        (name "DM1" (effects (font (size 1.27 1.27))))
-        (number "9" (effects (font (size 1.27 1.27))))
-      )
+    (pin unspecified line
+      (at -15.24 -7.62 0)
+      (length 2.54)
+      (name "DM2" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -15.24 -0.00 0)
+      (length 2.54)
+      (name "DP4" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -15.24 -2.54 0)
+      (length 2.54)
+      (name "DM3" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -15.24 2.54 0)
+      (length 2.54)
+      (name "DM4" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -15.24 5.08 0)
+      (length 2.54)
+      (name "XI" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -15.24 7.62 0)
+      (length 2.54)
+      (name "XO" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 0.00 13.97 270)
+      (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "17" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 7.62 180)
+      (length 2.54)
+      (name "VDD33" (effects (font (size 1.27 1.27))))
+      (number "16" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 5.08 180)
+      (length 2.54)
+      (name "V5" (effects (font (size 1.27 1.27))))
+      (number "15" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 2.54 180)
+      (length 2.54)
+      (name "PGANG" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 -0.00 180)
+      (length 2.54)
+      (name "~{RESET}/CDP" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 -2.54 180)
+      (length 2.54)
+      (name "DPU" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 -5.08 180)
+      (length 2.54)
+      (name "DMU" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 -7.62 180)
+      (length 2.54)
+      (name "DP1" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 15.24 -10.16 180)
+      (length 2.54)
+      (name "DM1" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
     )
   )
-  (symbol "BM14270AMUV-LBE2"
-    (in_bom yes)
-    (on_board yes)
-    (property
-      "Reference"
-      "U"
-      (id 0)
-      (at 0 17.78 0)
-      (effects (font (size 1.27 1.27) ) )
+)
+(symbol "BM14270AMUV-LBE2"
+  (in_bom yes)
+  (on_board yes)
+  (property
+    "Reference"
+    "U"
+    (id 0)
+    (at 0 17.78 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "BM14270AMUV-LBE2"
+    (id 1)
+    (at 0 -17.78 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:VQFN-20_L3.5-W3.5-P0.50-BL-EP2.0"
+    (id 2)
+    (at 0 -20.32 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "Datasheet"
+    "https://lcsc.com/product-detail/Current-Sensors_ROHM-Semicon-BM14270AMUV-LBE2_C510546.html"
+    (id 3)
+    (at 0 -22.86 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C510546"
+    (id 5)
+    (at 0 -25.40 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "BM14270AMUV-LBE2_0_1"
+    (rectangle
+      (start -8.89 15.24)
+      (end 8.89 -15.24)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type background))
     )
-    (property
-      "Value"
-      "BM14270AMUV-LBE2"
-      (id 1)
-      (at 0 -17.78 0)
-      (effects (font (size 1.27 1.27) ) )
+    (circle
+      (center -7.62 13.97)
+      (radius 0.38)
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
     )
-    (property
-      "Footprint"
-      "lib:VQFN-20_L3.5-W3.5-P0.50-BL-EP2.0"
-      (id 2)
-      (at 0 -20.32 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -11.43 10.16 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
     )
-    (property
-      "Datasheet"
-      "https://lcsc.com/product-detail/Current-Sensors_ROHM-Semicon-BM14270AMUV-LBE2_C510546.html"
-      (id 3)
-      (at 0 -22.86 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -11.43 7.62 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
     )
-    (property
-      "LCSC Part"
-      "C510546"
-      (id 5)
-      (at 0 -25.40 0)
-      (effects (font (size 1.27 1.27) ) hide)
+    (pin unspecified line
+      (at -11.43 5.08 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
     )
-    (symbol "BM14270AMUV-LBE2_0_1"
-      (rectangle
-        (start -8.89 15.24)
-        (end 8.89 -15.24)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type background))
-      )
-      (circle
-        (center -7.62 13.97)
-        (radius 0.38)
-        (stroke (width 0) (type default) (color 0 0 0 0))
-        (fill (type none))
-      )
-      (pin unspecified line
-        (at -11.43 10.16 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "1" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 7.62 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "2" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 5.08 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "3" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 2.54 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "4" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -0.00 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "5" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -2.54 0)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "6" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -5.08 0)
-        (length 2.54)
-        (name "VDD" (effects (font (size 1.27 1.27))))
-        (number "7" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -7.62 0)
-        (length 2.54)
-        (name "GND" (effects (font (size 1.27 1.27))))
-        (number "8" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -10.16 0)
-        (length 2.54)
-        (name "VREG" (effects (font (size 1.27 1.27))))
-        (number "9" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at -11.43 -12.70 0)
-        (length 2.54)
-        (name "TEST" (effects (font (size 1.27 1.27))))
-        (number "10" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -12.70 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "11" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -10.16 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "12" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -7.62 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "13" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -5.08 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "14" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -2.54 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "15" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 -0.00 180)
-        (length 2.54)
-        (name "ALERT" (effects (font (size 1.27 1.27))))
-        (number "16" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 2.54 180)
-        (length 2.54)
-        (name "SCL" (effects (font (size 1.27 1.27))))
-        (number "17" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 5.08 180)
-        (length 2.54)
-        (name "SDA" (effects (font (size 1.27 1.27))))
-        (number "18" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 7.62 180)
-        (length 2.54)
-        (name "ADDR" (effects (font (size 1.27 1.27))))
-        (number "19" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 10.16 180)
-        (length 2.54)
-        (name "NC" (effects (font (size 1.27 1.27))))
-        (number "20" (effects (font (size 1.27 1.27))))
-      )
-      (pin unspecified line
-        (at 11.43 12.70 180)
-        (length 2.54)
-        (name "EP" (effects (font (size 1.27 1.27))))
-        (number "21" (effects (font (size 1.27 1.27))))
-      )
+    (pin unspecified line
+      (at -11.43 2.54 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -0.00 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -2.54 0)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -5.08 0)
+      (length 2.54)
+      (name "VDD" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -7.62 0)
+      (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -10.16 0)
+      (length 2.54)
+      (name "VREG" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -11.43 -12.70 0)
+      (length 2.54)
+      (name "TEST" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -12.70 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -10.16 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -7.62 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -5.08 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -2.54 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "15" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 -0.00 180)
+      (length 2.54)
+      (name "ALERT" (effects (font (size 1.27 1.27))))
+      (number "16" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 2.54 180)
+      (length 2.54)
+      (name "SCL" (effects (font (size 1.27 1.27))))
+      (number "17" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 5.08 180)
+      (length 2.54)
+      (name "SDA" (effects (font (size 1.27 1.27))))
+      (number "18" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 7.62 180)
+      (length 2.54)
+      (name "ADDR" (effects (font (size 1.27 1.27))))
+      (number "19" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 10.16 180)
+      (length 2.54)
+      (name "NC" (effects (font (size 1.27 1.27))))
+      (number "20" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 11.43 12.70 180)
+      (length 2.54)
+      (name "EP" (effects (font (size 1.27 1.27))))
+      (number "21" (effects (font (size 1.27 1.27))))
     )
   )
+)
+(symbol "MLT-8530"
+  (in_bom yes)
+  (on_board yes)
+  (property
+    "Reference"
+    "BUZZER"
+    (id 0)
+    (at 0 6.35 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Value"
+    "MLT-8530"
+    (id 1)
+    (at 0 -12.70 0)
+    (effects (font (size 1.27 1.27) ) )
+  )
+  (property
+    "Footprint"
+    "lib:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
+    (id 2)
+    (at 0 -15.24 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "Datasheet"
+    "https://lcsc.com/product-detail/Buzzers_MLT-8530_C94599.html"
+    (id 3)
+    (at 0 -17.78 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (property
+    "LCSC Part"
+    "C94599"
+    (id 5)
+    (at 0 -20.32 0)
+    (effects (font (size 1.27 1.27) ) hide)
+  )
+  (symbol "MLT-8530_0_1"
+    (polyline
+      (pts
+        (xy 3.56 3.81) (xy 1.27 1.78)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy 1.27 -1.78) (xy 3.56 -3.81)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy 3.56 3.81) (xy 3.56 -3.81)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy 1.27 1.78) (xy 1.27 -1.78)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy -1.27 1.78) (xy -1.27 -1.78)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy -1.27 -1.78) (xy 1.27 -1.78)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (polyline
+      (pts
+        (xy -1.27 1.78) (xy 1.27 1.78)
+      )
+      (stroke (width 0) (type default) (color 0 0 0 0))
+      (fill (type none))
+    )
+    (pin unspecified line
+      (at -3.81 1.27 0)
+      (length 2.54)
+      (name "+" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at -3.81 -1.27 0)
+      (length 2.54)
+      (name "2" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 0.00 -7.62 90)
+      (length 5.08)
+      (name "3" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin unspecified line
+      (at 1.27 -7.62 90)
+      (length 5.08)
+      (name "4" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
 )

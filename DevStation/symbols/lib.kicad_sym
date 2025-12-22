@@ -1,0 +1,890 @@
+(kicad_symbol_lib
+	(version 20231120)
+	(generator "kicad_symbol_editor")
+	(generator_version "8.0")
+	(symbol "BX-IDC2.54-2-5PWZ"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U?"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BX-IDC2.54-2-5PWZ"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "CONN-TH_10P-P2.54_3020-10-0200-00"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C18078189"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Extended" "true"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "BX-IDC2.54-2-5PWZ_1_1"
+			(rectangle
+				(start -3.81 7.62)
+				(end 3.81 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -6.35 5.08 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -5.08 180)
+				(length 2.54)
+				(name "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 5.08 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 2.54 0)
+				(length 2.54)
+				(name "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 2.54 180)
+				(length 2.54)
+				(name "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 0 0)
+				(length 2.54)
+				(name "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 0 180)
+				(length 2.54)
+				(name "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -2.54 0)
+				(length 2.54)
+				(name "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 6.35 -2.54 180)
+				(length 2.54)
+				(name "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -6.35 -5.08 0)
+				(length 2.54)
+				(name "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+	)
+	(symbol "SL2.1A_C6798314"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U?"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SL2.1A_C6798314"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC Part" "C6798314"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Extended" "true"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SL2.1A_C6798314_1_1"
+			(rectangle
+				(start -12.7 11.43)
+				(end 12.7 -11.43)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin passive line
+				(at -15.24 8.89 0)
+				(length 2.54)
+				(name "DM4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -6.35 180)
+				(length 2.54)
+				(name "DP"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "10"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -3.81 180)
+				(length 2.54)
+				(name "VDD5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "11"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -1.27 180)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "12"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 1.27 180)
+				(length 2.54)
+				(name "VDD33"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "13"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 3.81 180)
+				(length 2.54)
+				(name "VDD18"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "14"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 6.35 180)
+				(length 2.54)
+				(name "XOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "15"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 8.89 180)
+				(length 2.54)
+				(name "XIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "16"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 6.35 0)
+				(length 2.54)
+				(name "DP4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 3.81 0)
+				(length 2.54)
+				(name "DM3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 1.27 0)
+				(length 2.54)
+				(name "DP3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -1.27 0)
+				(length 2.54)
+				(name "DM2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -3.81 0)
+				(length 2.54)
+				(name "DP2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -6.35 0)
+				(length 2.54)
+				(name "DM1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -15.24 -8.89 0)
+				(length 2.54)
+				(name "DP1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 15.24 -8.89 180)
+				(length 2.54)
+				(name "DM"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "9"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+)(symbol "PZ254R-11-05P" (in_bom yes) (on_board yes)
+  (property "Reference" "H?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "PZ254R-11-05P" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "HDR-TH_5P-P2.54-H-M-W10.4" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "https://lcsc.com/product-detail/Pin-Header-Female-Header_XFCN-PZ254R-11-05P_C492413.html" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C492413" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "PZ254R-11-05P_1_1"
+    (rectangle (start -1.2699966 7.619995) (end 3.8100052 -7.6200027) (stroke (width 0.254) (type default) (color 0 0 0 0)) (fill (type background)))
+    (pin passive line (at -3.8099976 5.079994 0) (length 2.54)
+      (name "1" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 2.5399933 0) (length 2.54)
+      (name "2" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -0.0000076293945 0) (length 2.54)
+      (name "3" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -2.5400085 0) (length 2.54)
+      (name "4" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -5.080002 0) (length 2.54)
+      (name "5" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+(symbol "PM254-1-05-W-8.5" (in_bom yes) (on_board yes)
+  (property "Reference" "U?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "PM254-1-05-W-8.5" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "HDR-TH_5P-P2.54-H-F-W10.0-N" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C2897387" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "PM254-1-05-W-8.5_1_1"
+    (rectangle (start -1.2699966 7.619995) (end 3.8100052 -7.6200027) (stroke (width 0.254) (type default) (color 0 0 0 0)) (fill (type background)))
+    (pin passive line (at -3.8099976 5.079994 0) (length 2.54)
+      (name "1" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 2.5399933 0) (length 2.54)
+      (name "2" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -0.0000076293945 0) (length 2.54)
+      (name "3" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -2.5400085 0) (length 2.54)
+      (name "4" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -3.8099976 -5.080002 0) (length 2.54)
+      (name "5" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+  )
+)(symbol "TPS63020DSJR" (in_bom yes) (on_board yes)
+  (property "Reference" "U?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "TPS63020DSJR" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "VSON-14_L4.0-W3.0-P0.50-BL-EP_TI_DSJ" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "https://lcsc.com/product-detail/DC-DC-Converters_TI_TPS63020DSJR_TPS63020DSJR_C15483.html" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C15483" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "TPS63020DSJR_1_1"
+    (rectangle (start -10.160001 12.700001) (end 10.16 -7.619999) (stroke (width 0.254) (type default) (color 0 0 0 0)) (fill (type background)))
+    (pin passive line (at -15.240001 10.160001 0) (length 2.54)
+      (name "VINA" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 7.6200004 0) (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 5.0800004 0) (length 2.54)
+      (name "FB" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 2.5400002 0) (length 2.54)
+      (name "VOUT" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 0 0) (length 2.54)
+      (name "VOUT" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 -2.54 0) (length 2.54)
+      (name "L2" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -15.240001 -5.08 0) (length 2.54)
+      (name "L2" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 -5.08 180) (length 2.54)
+      (name "L1" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 -2.54 180) (length 2.54)
+      (name "L1" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 0 180) (length 2.54)
+      (name "VIN" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 2.5400002 180) (length 2.54)
+      (name "VIN" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 5.0800004 180) (length 2.54)
+      (name "EN" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 7.6200004 180) (length 2.54)
+      (name "PS/SYNC" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 15.24 10.160001 180) (length 2.54)
+      (name "PG" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 0 -12.700001 90) (length 2.54)
+      (name "PGND" (effects (font (size 1.27 1.27))))
+      (number "15" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+(symbol "TPL0102-100PWR" (in_bom yes) (on_board yes)
+  (property "Reference" "U?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "TPL0102-100PWR" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C353027" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "TPL0102-100PWR_1_1"
+    (rectangle (start -6.350006 10.159996) (end 6.349991 -10.160004) (stroke (width 0.254) (type default) (color 0 0 0 0)) (fill (type background)))
+    (pin passive line (at -8.889999 7.619995 0) (length 2.54)
+      (name "HA" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 5.079994 0) (length 2.54)
+      (name "LA" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 2.5399933 0) (length 2.54)
+      (name "WA" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 -0.0000076293945 0) (length 2.54)
+      (name "HB" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 -2.5400085 0) (length 2.54)
+      (name "LB" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 -5.080002 0) (length 2.54)
+      (name "WB" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -8.889999 -7.6200027 0) (length 2.54)
+      (name "A2" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 -7.6200027 180) (length 2.54)
+      (name "VSS" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 -5.080002 180) (length 2.54)
+      (name "SDA" (effects (font (size 1.27 1.27))))
+      (number "9" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 -2.5400085 180) (length 2.54)
+      (name "SCL" (effects (font (size 1.27 1.27))))
+      (number "10" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 -0.0000076293945 180) (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "11" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 2.5399933 180) (length 2.54)
+      (name "A1" (effects (font (size 1.27 1.27))))
+      (number "12" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 5.079994 180) (length 2.54)
+      (name "A0" (effects (font (size 1.27 1.27))))
+      (number "13" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 8.889999 7.619995 180) (length 2.54)
+      (name "VDD" (effects (font (size 1.27 1.27))))
+      (number "14" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+(symbol "FTC252012S1R0MBCA" (in_bom yes) (on_board yes)
+  (property "Reference" "U?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "FTC252012S1R0MBCA" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "IND-SMD_L2.5-W2.0-VLS252012CX-150M" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C5832370" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "FTC252012S1R0MBCA_1_1"
+    (pin passive line (at 5.079994 0 180) (length 2.54)
+      (name "2" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -5.080002 0 0) (length 2.54)
+      (name "1" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+(symbol "GT712LBDTR-05B" (in_bom yes) (on_board yes)
+  (property "Reference" "U?" (id 0) (at 0 2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "GT712LBDTR-05B" (id 1) (at 0 -2.54 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "SOIC-8_L4.9-W4.0-P1.27-LS6.0-BL" (id 2) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Datasheet" "" (id 3) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "LCSC Part" "C19267455" (id 4) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Extended" "true" (id 5) (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+  (symbol "GT712LBDTR-05B_1_1"
+    (rectangle (start -7.6200027 6.3499985) (end 7.619995 -6.350006) (stroke (width 0.254) (type default) (color 0 0 0 0)) (fill (type background)))
+    (pin passive line (at -10.160004 3.8099976 0) (length 2.54)
+      (name "IP+" (effects (font (size 1.27 1.27))))
+      (number "1" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -10.160004 1.2699966 0) (length 2.54)
+      (name "IP+" (effects (font (size 1.27 1.27))))
+      (number "2" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -10.160004 -1.2700043 0) (length 2.54)
+      (name "IP-" (effects (font (size 1.27 1.27))))
+      (number "3" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at -10.160004 -3.8100052 0) (length 2.54)
+      (name "IP-" (effects (font (size 1.27 1.27))))
+      (number "4" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 10.159996 -3.8100052 180) (length 2.54)
+      (name "GND" (effects (font (size 1.27 1.27))))
+      (number "5" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 10.159996 -1.2700043 180) (length 2.54)
+      (name "TEST" (effects (font (size 1.27 1.27))))
+      (number "6" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 10.159996 1.2699966 180) (length 2.54)
+      (name "OUT" (effects (font (size 1.27 1.27))))
+      (number "7" (effects (font (size 1.27 1.27))))
+    )
+    (pin passive line (at 10.159996 3.8099976 180) (length 2.54)
+      (name "VCC" (effects (font (size 1.27 1.27))))
+      (number "8" (effects (font (size 1.27 1.27))))
+    )
+  )
+)
+)
