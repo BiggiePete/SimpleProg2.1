@@ -1,0 +1,10 @@
+(module HDR-TH_3P-P2.54-H-M-W10.4 (layer F.Cu)
+  (model "../3dmodels.3dshapes/HDR-TH_3P-P2.54-M-WI-1X3P.wrl"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
+  (pad 1 thru_hole rect (at -2.540039 0 -0) (size 1.7999964 1.7999964) (layers *.Cu *.Mask)(drill 1.1000233))
+  (pad 2 thru_hole circle (at 0 0 -0) (size 1.7999964 1.7999964) (layers *.Cu *.Mask)(drill 1.1000233))
+  (pad 3 thru_hole circle (at 2.539978 0 -0) (size 1.7999964 1.7999964) (layers *.Cu *.Mask)(drill 1.1000233))
+)
