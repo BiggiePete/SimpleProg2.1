@@ -1,0 +1,13 @@
+(module USB-A-TH_USB-106 (layer F.Cu)
+  (model "../3dmodels.3dshapes/USB-A-TH_USB-106.wrl"
+    (offset (xyz 0 0 0))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0))
+  )
+  (pad 1 thru_hole rect (at 3.499878 -0.666687 -0) (size 1.499997 1.499997) (layers *.Cu *.Mask)(drill 0.99999803))
+  (pad 2 thru_hole circle (at 1 -0.666687 -0) (size 1.499997 1.499997) (layers *.Cu *.Mask)(drill 0.99999803))
+  (pad 3 thru_hole circle (at -1 -0.666687 -0) (size 1.499997 1.499997) (layers *.Cu *.Mask)(drill 0.99999803))
+  (pad 4 thru_hole circle (at -3.500183 -0.666687 -0) (size 1.499997 1.499997) (layers *.Cu *.Mask)(drill 0.99999803))
+  (pad 5 thru_hole oval (at -5.8499146 1.333313 -0) (size 1.499997 2.999994) (layers *.Cu *.Mask)(drill 0.90002364))
+  (pad 6 thru_hole oval (at 5.8500977 1.333313 -0) (size 1.499997 2.999994) (layers *.Cu *.Mask)(drill 0.90002364))
+)
