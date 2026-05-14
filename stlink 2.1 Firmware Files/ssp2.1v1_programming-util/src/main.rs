@@ -751,85 +751,16 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
 
     let devices = probe_devices(&cfg, &mut log);
     let mut serial_override = None;
-
-    if devices.is_empty() {
-        let status = vec![
-            StatusLine::info("No existing ST-Link devices detected."),
-            StatusLine::info("Connect the blank board via SWD then press ENTER."),
-        ];
-        let _ = render(out, &layout, &mut log, &status, "ENTER flash  Q quit", None);
-        loop {
-            match wait_key()? {
-                KeyCode::Enter => break,
-                KeyCode::Char('q') | KeyCode::Char('Q') | KeyCode::Esc => return Ok(()),
-                _ => {}
-            }
-        }
-    } else {
-        let mut sel = devices.len();
-        let total_opts = devices.len() + 1;
-        loop {
-            let mut status = vec![
-                StatusLine::info("Existing ST-Link(s) detected. Select target:"),
-                StatusLine::info(""),
-            ];
-            for (i, d) in devices.iter().enumerate() {
-                let marker = if sel == i { "▶" } else { " " };
-                status.push(StatusLine {
-                    kind: if sel == i {
-                        StatusKind::Running
-                    } else {
-                        StatusKind::Pending
-                    },
-                    text: format!(
-                        "{} [{}] Override existing ST-Link  serial: {}",
-                        marker, i, d.serial
-                    ),
-                });
-            }
-            let marker = if sel == devices.len() { "▶" } else { " " };
-            status.push(StatusLine {
-                kind: if sel == devices.len() {
-                    StatusKind::Running
-                } else {
-                    StatusKind::Pending
-                },
-                text: format!(
-                    "{} [{}] New blank board (auto-detect)",
-                    marker,
-                    devices.len()
-                ),
-            });
-
-            let _ = render(
-                out,
-                &layout,
-                &mut log,
-                &status,
-                "↑↓ select  ENTER confirm  Q quit",
-                None,
-            );
-
-            match wait_key()? {
-                KeyCode::Up => {
-                    if sel > 0 {
-                        sel -= 1;
-                    }
-                }
-                KeyCode::Down => {
-                    if sel < total_opts - 1 {
-                        sel += 1;
-                    }
-                }
-                KeyCode::Enter => {
-                    if sel != devices.len() {
-                        serial_override = Some(devices[sel].serial.clone());
-                    }
-                    break;
-                }
-                KeyCode::Char('q') | KeyCode::Char('Q') | KeyCode::Esc => return Ok(()),
-                _ => {}
-            }
+    let status = vec![
+        // StatusLine::info("No existing ST-Link devices detected."),
+        StatusLine::info("Connect the blank board via SWD then press ENTER."),
+    ];
+    let _ = render(out, &layout, &mut log, &status, "ENTER flash  Q quit", None);
+    loop {
+        match wait_key()? {
+            KeyCode::Enter => break,
+            KeyCode::Char('q') | KeyCode::Char('Q') | KeyCode::Esc => return Ok(()),
+            _ => {}
         }
     }
 
