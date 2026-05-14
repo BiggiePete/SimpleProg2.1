@@ -5,5 +5,16 @@ edition = "2021"
 description = "ST-Link V2.1 clone board batch flasher TUI"
 build = "build.rs"
 
+[[bin]]
+name = "stlink-flasher"
+path = "src/main.rs"
+
 [dependencies]
 crossterm = "0.27"
+winapi = { version = "0.3", features = ["shellapi", "winuser"] }
+
+[target.'cfg(windows)']
+subsystem = "console"
+
+[profile.release]
+opt-level = 3

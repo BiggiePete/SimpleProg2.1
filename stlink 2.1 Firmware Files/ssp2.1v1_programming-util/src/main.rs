@@ -120,21 +120,35 @@ fn is_elevated() -> bool {
 }
 
 fn relaunch_elevated() -> ! {
-    let exe = std::env::current_exe().expect("Cannot get exe path");
-    let exe_str = exe.to_string_lossy();
-    let status = Command::new("powershell")
-        .args([
-            "-NoProfile",
-            "-Command",
-            &format!("Start-Process -FilePath '{}' -Verb RunAs -Wait", exe_str),
-        ])
-        .status();
+    #[cfg(windows)]
+    {
+        let exe = std::env::current_exe().expect("Cannot get exe path");
+        let exe_path = exe.to_string_lossy().to_string() + "\0";
+        let exe_wide: Vec<u16> = exe_path.encode_utf16().collect();
 
-    if let Ok(s) = status {
-        if s.success() {
+        let verb_wide: Vec<u16> = "runas\0".encode_utf16().collect();
+
+        let result = unsafe {
+            winapi::um::shellapi::ShellExecuteW(
+                std::ptr::null_mut(),
+                verb_wide.as_ptr(),
+                exe_wide.as_ptr(),
+                std::ptr::null(),
+                std::ptr::null(),
+                winapi::um::winuser::SW_NORMAL,
+            )
+        };
+
+        if result as usize > 32 {
             std::process::exit(0);
         }
     }
+
+    #[cfg(not(windows))]
+    {
+        eprintln!("Admin elevation not supported on this platform");
+    }
+
     eprintln!("Failed to re-launch as administrator.");
     std::process::exit(1);
 }

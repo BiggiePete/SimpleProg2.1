@@ -162,6 +162,7 @@ name = "stlink-flasher"
 version = "1.0.0"
 dependencies = [
  "crossterm",
+ "winapi",
 ]
 
 [[package]]
