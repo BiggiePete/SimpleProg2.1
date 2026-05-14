@@ -3,6 +3,7 @@ name = "stlink-flasher"
 version = "1.0.0"
 edition = "2021"
 description = "ST-Link V2.1 clone board batch flasher TUI"
+build = "build.rs"
 
 [dependencies]
 crossterm = "0.27"
