@@ -17,14 +17,18 @@ use std::{
 // All binaries and chip configs are compiled in. build.rs generates chip_files.rs
 // from the chips/ directory. Files needed next to Cargo.toml at build time:
 //   boot_dfu.bin / boot_jump.bin      — firmware blobs
+//   unprotected_boot.bin              — ST-Link Bootloader to be flashed via DFU
 //   st-flash.exe / st-info.exe        — stlink tools
+//   dfu-util.exe                      — DFU flashing tool
 //   libstlink.dll / libusb-1.0.dll    — stlink dependencies
 //   chips/*.chip                      — chip definitions (scanned by build.rs)
 
 const BOOT_DFU_BYTES: &[u8] = include_bytes!("../boot_dfu.bin");
 const BOOT_JUMP_BYTES: &[u8] = include_bytes!("../boot_jump.bin");
+const UNPROTECTED_BOOT_BYTES: &[u8] = include_bytes!("../unprotected_boot.bin");
 const ST_FLASH_EXE: &[u8] = include_bytes!("../st-flash.exe");
 const ST_INFO_EXE: &[u8] = include_bytes!("../st-info.exe");
+const DFU_UTIL_EXE: &[u8] = include_bytes!("../dfu-util.exe");
 const LIBSTLINK_DLL: &[u8] = include_bytes!("../libstlink.dll");
 const LIBUSB_DLL: &[u8] = include_bytes!("../libusb-1.0.dll");
 
@@ -115,14 +119,9 @@ impl Log {
 }
 
 // ─── Elevation check ─────────────────────────────────────────────────────────
-// Returns true if the process is running with admin privileges.
-// We need admin to write chip files to Program Files.
 
 fn is_elevated() -> bool {
-    // Try to open a handle to a known admin-only path
-    // A simpler approach: attempt to create a dir in Program Files
-    let test = Path::new(r"C:\Program Files (x86)\stlink");
-    // Use `net session` — exits 0 only when admin
+    let _test = Path::new(r"C:\Program Files (x86)\stlink");
     Command::new("net")
         .args(["session"])
         .stdout(Stdio::null())
@@ -132,13 +131,10 @@ fn is_elevated() -> bool {
         .unwrap_or(false)
 }
 
-// Re-launch self with UAC elevation via ShellExecute runas verb.
-// This is Windows-only and requires the exe path.
 fn relaunch_elevated() -> ! {
     let exe = std::env::current_exe().expect("Cannot get exe path");
     let exe_str = exe.to_string_lossy();
 
-    // Use powershell to trigger UAC
     let status = Command::new("powershell")
         .args([
             "-NoProfile",
@@ -161,14 +157,15 @@ fn relaunch_elevated() -> ! {
 struct Config {
     st_flash: PathBuf,
     st_info: PathBuf,
+    dfu_util: PathBuf,
     dfu_bin: PathBuf,
     jump_bin: PathBuf,
+    unprotected_boot: PathBuf,
     chips_dir: PathBuf,
 }
 
 impl Config {
     fn load(log: &mut Log) -> Result<Self, String> {
-        // ── Extract tools to temp ─────────────────────────────────────────────
         let tmp_dir = std::env::temp_dir().join("stlink-flasher");
         fs::create_dir_all(&tmp_dir).map_err(|e| format!("Cannot create temp dir: {}", e))?;
 
@@ -177,10 +174,12 @@ impl Config {
         let tool_files: &[(&str, &[u8])] = &[
             ("st-flash.exe", ST_FLASH_EXE),
             ("st-info.exe", ST_INFO_EXE),
+            ("dfu-util.exe", DFU_UTIL_EXE),
             ("libstlink.dll", LIBSTLINK_DLL),
             ("libusb-1.0.dll", LIBUSB_DLL),
             ("boot_dfu.bin", BOOT_DFU_BYTES),
             ("boot_jump.bin", BOOT_JUMP_BYTES),
+            ("unprotected_boot.bin", UNPROTECTED_BOOT_BYTES),
         ];
 
         for (name, bytes) in tool_files {
@@ -189,8 +188,6 @@ impl Config {
             log.ok(&format!("  {:20} {} B", name, bytes.len()));
         }
 
-        // ── Install chip definitions to Program Files ─────────────────────────
-        // st-flash/st-info hardcode this path on Windows.
         let chips_dir = PathBuf::from(CHIPS_INSTALL_DIR);
 
         if chips_dir.exists() {
@@ -209,7 +206,6 @@ impl Config {
                 .map_err(|e| format!("Cannot create chips dir (need admin?): {}", e))?;
         }
 
-        // Always write/update chip files so they stay current
         let mut installed = 0usize;
         for (name, bytes) in CHIP_FILES {
             let dest = chips_dir.join(name);
@@ -227,8 +223,10 @@ impl Config {
         Ok(Config {
             st_flash: tmp_dir.join("st-flash.exe"),
             st_info: tmp_dir.join("st-info.exe"),
+            dfu_util: tmp_dir.join("dfu-util.exe"),
             dfu_bin: tmp_dir.join("boot_dfu.bin"),
             jump_bin: tmp_dir.join("boot_jump.bin"),
+            unprotected_boot: tmp_dir.join("unprotected_boot.bin"),
             chips_dir,
         })
     }
@@ -243,12 +241,6 @@ struct StLinkDevice {
 }
 
 fn probe_devices(cfg: &Config, log: &mut Log) -> Vec<StLinkDevice> {
-    // st-info --probe output format:
-    //   Found N stlink programmers
-    //   1.
-    //     version:    V2J36
-    //     serial:     066CFF575555727287163040
-    //     ...
     log.info("Probing connected ST-Link devices (st-info --probe)...");
 
     let output = Command::new(&cfg.st_info)
@@ -261,7 +253,7 @@ fn probe_devices(cfg: &Config, log: &mut Log) -> Vec<StLinkDevice> {
         Ok(o) => o,
         Err(e) => {
             log.warn(&format!(
-                "st-info --probe failed: {} — skipping device enumeration",
+                "st-info --probe failed: {} — skipping enumeration",
                 e
             ));
             return vec![];
@@ -274,7 +266,6 @@ fn probe_devices(cfg: &Config, log: &mut Log) -> Vec<StLinkDevice> {
         String::from_utf8_lossy(&output.stderr)
     );
 
-    // Log raw output, skip noisy libusb lines
     for line in text.lines() {
         let t = line.trim();
         if !t.is_empty() && !t.starts_with("libusb:") && !t.contains("No such file or directory") {
@@ -282,7 +273,6 @@ fn probe_devices(cfg: &Config, log: &mut Log) -> Vec<StLinkDevice> {
         }
     }
 
-    // Parse — look for "  serial:     XXXX" lines
     let mut devices = Vec::new();
     let mut idx = 0usize;
     for line in text.lines() {
@@ -369,9 +359,6 @@ impl StatusLine {
     }
 }
 
-// ─── Unicode-safe truncation ──────────────────────────────────────────────────
-// Rust string slicing panics if you cut inside a multi-byte char.
-// This finds the largest char boundary <= max bytes.
 fn floor_char_boundary(s: &str, max: usize) -> &str {
     if s.len() <= max {
         return s;
@@ -396,7 +383,6 @@ fn render(
 
     let w = layout.cols as usize;
 
-    // ── Header ──────────────────────────────────────────────────────────────
     let title = "ST-Link V2.1 Clone Board Flasher";
     let sub = "Jolt Connect DFU Bootloader";
     let tpad = w.saturating_sub(title.len() + 2) / 2;
@@ -422,7 +408,6 @@ fn render(
         ResetColor,
     )?;
 
-    // ── Status section ───────────────────────────────────────────────────────
     queue!(
         out,
         SetForegroundColor(Color::DarkGrey),
@@ -446,17 +431,15 @@ fn render(
             out,
             SetForegroundColor(color),
             Print(format!("  {} {}\n", icon, text)),
-            ResetColor,
+            ResetColor
         )?;
     }
 
-    // Pad to log divider row
     let used_status = status_lines.len().min((layout.log_top - 6) as usize);
     for _ in used_status..(layout.log_top as usize - 6) {
         queue!(out, Print("\n"))?;
     }
 
-    // ── Log section ──────────────────────────────────────────────────────────
     log.height = layout.log_rows as usize;
     let total_entries = log.entries.len();
     let scroll_hint = format!(" ↑↓ scroll ({}/{})", log.scroll + 1, total_entries.max(1));
@@ -495,20 +478,19 @@ fn render(
             out,
             SetForegroundColor(color),
             Print(format!("{}{}\n", prefix, text)),
-            ResetColor,
+            ResetColor
         )?;
     }
     for _ in visible.len()..layout.log_rows as usize {
         queue!(out, Print("\n"))?;
     }
 
-    // ── Footer ───────────────────────────────────────────────────────────────
     let fill = w.saturating_sub(5 + footer.len());
     queue!(
         out,
         SetForegroundColor(Color::DarkGrey),
         Print(format!("─── {} {}\n", footer, "─".repeat(fill))),
-        ResetColor,
+        ResetColor
     )?;
 
     out.flush()
@@ -567,7 +549,6 @@ fn flash_board(
         .map(|s| format!(" [override serial: {}]", s))
         .unwrap_or_default();
 
-    // Build optional --serial flags
     let serial_flags: Vec<String> = if let Some(s) = serial_override {
         vec!["--serial".to_string(), s.to_string()]
     } else {
@@ -586,7 +567,9 @@ fn flash_board(
         StatusLine::info(""),
         StatusLine::pending("1. Erase flash"),
         StatusLine::pending("2. Write DFU bootloader  → 0x801c000"),
-        StatusLine::pending("3. Write jump stub        → 0x8000000"),
+        StatusLine::pending("3. Write jump stub       → 0x8000000"),
+        StatusLine::pending("4. Wait for USB DFU      → [0483:df11]"),
+        StatusLine::pending("5. DFU Write Bootloader  → 0x08000000"),
     ];
     redraw!(&status, "flashing… ↑↓ scroll log");
 
@@ -646,17 +629,119 @@ fn flash_board(
 
     status[4].kind = if ok { StatusKind::Ok } else { StatusKind::Fail };
     status[4].text = format!(
-        "3. Write jump stub  → {}  [{}]",
+        "3. Write jump stub       → {}  [{}]",
         JUMP_ADDR,
         if ok { "OK" } else { "FAILED" }
     );
     redraw!(&status, "flashing…");
 
-    if ok {
-        log.ok("Board flashed! Bootloader is ready.");
-        log.info("Next: STLinkUpgrade.exe → Open in update mode → STM32 only → Upgrade");
-    } else {
+    if !ok {
         log.error("Jump stub write failed. Scroll log ↑ for details.");
+        return false;
+    }
+
+    // ── Step 4: Wait for USB DFU ──────────────────────────────────────────────
+    status[5].kind = StatusKind::Running;
+    status[5].text = "4. Wait for USB DFU  [Unplug SWD & Replug via USB...]".into();
+    redraw!(&status, "waiting for USB DFU… ↑↓ scroll log  Q to abort");
+
+    log.info("── Step 4: Wait for USB DFU ───────────────────────");
+    log.warn("Please disconnect SWD pins and plug the target board in via USB.");
+    log.info("Waiting for DFU device [0483:df11] to enumerate...");
+
+    let mut found_dfu = false;
+    loop {
+        // Handle abort keypress
+        if event::poll(Duration::from_millis(500)).unwrap_or(false) {
+            if let Ok(Event::Key(KeyEvent { code, .. })) = event::read() {
+                if code == KeyCode::Esc || code == KeyCode::Char('q') || code == KeyCode::Char('Q')
+                {
+                    log.error("Aborted by user while waiting for DFU.");
+                    return false;
+                }
+            }
+        }
+
+        // Poll dfu-util -l
+        if let Ok(out) = Command::new(&cfg.dfu_util).arg("-l").output() {
+            let stdout = String::from_utf8_lossy(&out.stdout);
+            if stdout.contains("0483:df11") || stdout.contains("Found DFU:") {
+                found_dfu = true;
+                break;
+            }
+        }
+    }
+
+    status[5].kind = StatusKind::Ok;
+    status[5].text = "4. Wait for USB DFU      → [Found!]".into();
+    redraw!(&status, "flashing…");
+    log.ok("DFU Device found!");
+
+    // ── Step 5: DFU Write ─────────────────────────────────────────────────────
+    status[6].kind = StatusKind::Running;
+    status[6].text = "5. DFU Write Bootloader  [running…]".into();
+    redraw!(&status, "flashing…");
+    log.info("── Step 5: DFU Write ST-Link Bootloader ───────────");
+
+    let boot_str = cfg
+        .unprotected_boot
+        .to_str()
+        .unwrap_or("unprotected_boot.bin");
+    let dfu_args = vec![
+        "-d",
+        "0483:df11",
+        "-a",
+        "0",
+        "-s",
+        "0x08000000:leave",
+        "-D",
+        boot_str,
+    ];
+
+    log.info(&format!("$ dfu-util {}", dfu_args.join(" ")));
+
+    let out = Command::new(&cfg.dfu_util)
+        .args(&dfu_args)
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .output();
+
+    let ok = match out {
+        Ok(o) => {
+            let stdout = String::from_utf8_lossy(&o.stdout);
+            let stderr = String::from_utf8_lossy(&o.stderr);
+            if !stdout.trim().is_empty() {
+                log.raw(&stdout);
+            }
+            if !stderr.trim().is_empty() {
+                log.raw(&stderr);
+            }
+
+            // dfu-util might return an error status purely because the ":leave" command
+            // intentionally drops the USB connection, resulting in a read transfer error.
+            // We check for success text explicitly.
+            o.status.success()
+                || stdout.contains("Download done.")
+                || stderr.contains("Download done.")
+        }
+        Err(e) => {
+            log.error(&format!("dfu-util failed to launch: {}", e));
+            false
+        }
+    };
+
+    status[6].kind = if ok { StatusKind::Ok } else { StatusKind::Fail };
+    status[6].text = format!(
+        "5. DFU Write Bootloader  → 0x08000000  [{}]",
+        if ok { "OK" } else { "FAILED" }
+    );
+    redraw!(&status, "flashing…");
+
+    if ok {
+        log.ok("Board flashed via DFU! ST-Link Bootloader is ready.");
+        log.info("Next: Use older STLinkUpgrade tool → Open in update mode.");
+    } else {
+        log.error("DFU write failed. Scroll log ↑ for details.");
     }
 
     ok
@@ -664,7 +749,6 @@ fn flash_board(
 
 // ─── Device select screen ────────────────────────────────────────────────────
 
-/// Returns None = quit, Some(None) = new blank board, Some(Some(serial)) = override
 fn device_select_screen(
     out: &mut impl Write,
     layout: &Layout,
@@ -703,9 +787,8 @@ fn device_select_screen(
         }
     }
 
-    // Existing devices — offer selection
-    let total_opts = devices.len() + 1; // last = new blank board
-    let mut sel = devices.len(); // default = new blank board
+    let total_opts = devices.len() + 1;
+    let mut sel = devices.len();
 
     loop {
         let mut status = vec![
@@ -780,19 +863,13 @@ fn device_select_screen(
                         "Target: override existing device (serial {})",
                         serial
                     ));
-                    log.warn(
-                        "WARNING: this will overwrite existing ST-Link firmware on that device!",
-                    );
+                    log.warn("WARNING: this will overwrite existing ST-Link firmware!");
                     return Some(Some(serial));
                 }
             }
             KeyCode::Char('q') | KeyCode::Char('Q') | KeyCode::Esc => return None,
-            KeyCode::PageUp => {
-                log.scroll_up();
-            }
-            KeyCode::PageDown => {
-                log.scroll_down();
-            }
+            KeyCode::PageUp => log.scroll_up(),
+            KeyCode::PageDown => log.scroll_down(),
             _ => {}
         }
     }
@@ -831,18 +908,14 @@ fn show_summary(
     status.push(StatusLine::info(""));
     status.push(StatusLine::info("For each flashed board:"));
     status.push(StatusLine::info(
-        "  STLinkUpgrade.exe → Open in update mode → STM32 only → Upgrade",
+        "  Use older STLinkUpgrade tool → Open in update mode → Upgrade",
     ));
 
     loop {
         let _ = render(out, layout, log, &status, "↑↓ scroll log  any key to exit");
         match wait_key()? {
-            KeyCode::Up => {
-                log.scroll_up();
-            }
-            KeyCode::Down => {
-                log.scroll_down();
-            }
+            KeyCode::Up => log.scroll_up(),
+            KeyCode::Down => log.scroll_down(),
             KeyCode::PageUp => {
                 for _ in 0..5 {
                     log.scroll_up();
@@ -893,8 +966,6 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
 
     log.info("ST-Link Flasher starting");
 
-    // ── Elevation check ───────────────────────────────────────────────────────
-    // Writing to Program Files requires admin. Check before doing anything else.
     if !is_elevated() {
         let status = vec![
             StatusLine::info("Administrator privileges required."),
@@ -909,13 +980,11 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
             StatusLine::info("Press Q to quit."),
         ];
         log.warn("Not running as administrator — UAC elevation needed");
-        log.warn(&format!("Target: {}", CHIPS_INSTALL_DIR));
         let _ = render(out, &layout, &mut log, &status, "ENTER elevate  Q quit");
 
         loop {
             match wait_key()? {
                 KeyCode::Enter => {
-                    // Restore terminal before re-launching
                     execute!(out, terminal::LeaveAlternateScreen, cursor::Show)?;
                     terminal::disable_raw_mode()?;
                     relaunch_elevated();
@@ -927,12 +996,7 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
     }
 
     log.ok("Running as Administrator");
-    log.info(&format!(
-        "Terminal: {}×{}, log rows: {}",
-        layout.cols, layout.rows, layout.log_rows
-    ));
 
-    // ── Load config ───────────────────────────────────────────────────────────
     let cfg = match Config::load(&mut log) {
         Ok(c) => c,
         Err(e) => {
@@ -947,8 +1011,6 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
         }
     };
 
-    // ── Verify extracted st-flash runs ───────────────────────────────────────
-    // Since st-flash.exe is embedded and extracted, just verify it launches.
     let st_flash_ok = Command::new(&cfg.st_flash)
         .arg("--version")
         .stdout(Stdio::null())
@@ -957,35 +1019,19 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
         .is_ok();
 
     if !st_flash_ok {
-        log.error(&format!(
-            "st-flash.exe failed to launch from: {}",
-            cfg.st_flash.display()
-        ));
-        log.error("This may be an antivirus or permissions issue with the temp folder.");
-        log.error(&format!(
-            "Try running as Administrator, or check: {}",
-            cfg.st_flash.display()
-        ));
-        let status = vec![
-            StatusLine {
-                kind: StatusKind::Fail,
-                text: "st-flash.exe could not launch".into(),
-            },
-            StatusLine::info(""),
-            StatusLine::info("Possible causes:"),
-            StatusLine::info("  - Antivirus blocking execution from temp folder"),
-            StatusLine::info("  - No permission to execute from %TEMP%"),
-            StatusLine::info("  - Try running as Administrator"),
-        ];
+        log.error("st-flash.exe failed to launch. Try checking antivirus or temp permissions.");
+        let status = vec![StatusLine {
+            kind: StatusKind::Fail,
+            text: "st-flash.exe could not launch".into(),
+        }];
         let _ = render(out, &layout, &mut log, &status, "any key to exit");
         let _ = wait_key();
         return Ok(());
     }
 
     log.ok(&format!("st-flash.exe ready: {}", cfg.st_flash.display()));
-    log.ok(&format!("st-info.exe  ready: {}", cfg.st_info.display()));
+    log.ok(&format!("dfu-util.exe ready: {}", cfg.dfu_util.display()));
 
-    // ── Board count ───────────────────────────────────────────────────────────
     let total: usize;
     {
         let status = vec![
@@ -1013,7 +1059,6 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
                 _ => {}
             }
         };
-        log.info(&format!("Flashing {} board(s)", total));
     }
 
     let mut board = 1;
@@ -1021,10 +1066,8 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
     let mut failed = 0;
 
     while board <= total {
-        // ── Probe ─────────────────────────────────────────────────────────────
         let devices = probe_devices(&cfg, &mut log);
         {
-            // Redraw after probe so log is visible
             let status = vec![StatusLine::info(&format!(
                 "Board {}/{} — probing done",
                 board, total
@@ -1032,14 +1075,12 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
             let _ = render(out, &layout, &mut log, &status, "");
         }
 
-        // ── Select target ────────────────────────────────────────────────────
         let selection = device_select_screen(out, &layout, &mut log, &devices, board, total);
         let serial_override: Option<String> = match selection {
             None => return show_summary(out, &layout, &mut log, passed, failed, board - 1),
             Some(s) => s,
         };
 
-        // ── Flash ─────────────────────────────────────────────────────────────
         let ok = flash_board(
             &cfg,
             out,
@@ -1056,7 +1097,6 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
             failed += 1;
         }
 
-        // ── Post-flash pause (scrollable) ─────────────────────────────────────
         let post_status = vec![
             StatusLine {
                 kind: if ok { StatusKind::Ok } else { StatusKind::Fail },
@@ -1073,11 +1113,11 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
             },
             StatusLine::info(""),
             if ok {
-                StatusLine::info("Next: STLinkUpgrade.exe → Open in update mode → Upgrade")
+                StatusLine::info("Next: Use older STLinkUpgrade tool → Open in update mode")
             } else {
                 StatusLine {
                     kind: StatusKind::Warn,
-                    text: "Check the log for st-flash output and error details".into(),
+                    text: "Check the log for output and error details".into(),
                 }
             },
         ];
@@ -1095,12 +1135,8 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
                 KeyCode::Char('q') | KeyCode::Char('Q') | KeyCode::Esc => {
                     return show_summary(out, &layout, &mut log, passed, failed, total)
                 }
-                KeyCode::Up => {
-                    log.scroll_up();
-                }
-                KeyCode::Down => {
-                    log.scroll_down();
-                }
+                KeyCode::Up => log.scroll_up(),
+                KeyCode::Down => log.scroll_down(),
                 KeyCode::PageUp => {
                     for _ in 0..5 {
                         log.scroll_up();
@@ -1114,7 +1150,6 @@ fn run_app(out: &mut impl Write) -> io::Result<()> {
                 _ => {}
             }
         }
-
         board += 1;
     }
 
