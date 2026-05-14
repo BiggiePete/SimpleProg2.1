@@ -13,6 +13,32 @@ use std::{
     time::Duration,
 };
 
+#[cfg(target_os = "windows")]
+mod windows_console {
+    use std::os::windows::ffi::OsStrExt;
+    use std::ffi::OsStr;
+
+    extern "system" {
+        fn AttachConsole(pid: u32) -> i32;
+        fn GetStdHandle(std_handle: u32) -> *mut std::ffi::c_void;
+        fn SetStdHandle(std_handle: u32, handle: *mut std::ffi::c_void) -> i32;
+    }
+
+    const STD_OUTPUT_HANDLE: u32 = 0xFFFFFFF5u32;
+    const STD_ERROR_HANDLE: u32 = 0xFFFFFFF4u32;
+    const STD_INPUT_HANDLE: u32 = 0xFFFFFFF6u32;
+    const ATTACH_PARENT_PROCESS: u32 = u32::MAX;
+
+    pub fn attach_to_parent_console() {
+        unsafe {
+            AttachConsole(ATTACH_PARENT_PROCESS);
+        }
+    }
+}
+
+#[cfg(target_os = "windows")]
+use windows_console::attach_to_parent_console;
+
 // ─── Embedded firmware ────────────────────────────────────────────────────────
 
 const BOOT_DFU_BYTES: &[u8] = include_bytes!("../boot_dfu.bin");
@@ -796,6 +822,9 @@ fn wait_key() -> io::Result<KeyCode> {
 // ─── Main ────────────────────────────────────────────────────────────────────
 
 fn main() -> io::Result<()> {
+    #[cfg(target_os = "windows")]
+    attach_to_parent_console();
+
     let mut stdout = io::stdout();
     terminal::enable_raw_mode()?;
     execute!(stdout, terminal::EnterAlternateScreen, cursor::Hide)?;
