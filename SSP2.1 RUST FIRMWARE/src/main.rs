@@ -469,7 +469,7 @@ fn handle_debug_command(
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
             let temp_config = DapConfig { core_clock_hz, ..Default::default() };
             let pins_result = {
-                let mut transport = usb_dap.transport();
+                let transport = usb_dap.transport();
                 transport.swj_pins(
                     &temp_config,
                     SwjPins::empty(),
@@ -515,7 +515,7 @@ fn handle_debug_command(
             ).ok();
         }
         "transport" => {
-            let mut transport = usb_dap.transport();
+            let transport = usb_dap.transport();
             let mut out = heapless::String::<512>::new();
             transport.diag_report(&mut out);
             if out.is_empty() {
@@ -528,7 +528,7 @@ fn handle_debug_command(
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
             let temp_config = DapConfig { core_clock_hz, ..Default::default() };
             let _ = {
-                let mut transport = usb_dap.transport();
+                let transport = usb_dap.transport();
                 // Assert reset (drive low)
                 let _ = transport.swj_pins(
                     &temp_config,
@@ -550,7 +550,7 @@ fn handle_debug_command(
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
             let temp_config = DapConfig { core_clock_hz, ..Default::default() };
             let connect_result = {
-                let mut transport = usb_dap.transport();
+                let transport = usb_dap.transport();
                 transport.connect(ConnectPort::Swd, &temp_config)
             };
             match connect_result {
@@ -566,7 +566,7 @@ fn handle_debug_command(
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
             let temp_config = DapConfig { core_clock_hz, ..Default::default() };
             let disconnect_result = {
-                let mut transport = usb_dap.transport();
+                let transport = usb_dap.transport();
                 transport.disconnect(&temp_config)
             };
             match disconnect_result {
@@ -707,6 +707,10 @@ fn main() -> ! {
         &mut rcc,
     );
     uart.listen(UartEvent::Rxne);
+    // listen() only sets RXNEIE inside the USART; the interrupt stays
+    // masked in the NVIC, so without this unmask the RX ISR never runs
+    // and the UART bridge would receive nothing at all.
+    unsafe { cortex_m::peripheral::NVIC::unmask(pac::Interrupt::USART2) };
     let (mut uart_tx, uart_rx) = uart.split();
 
     let mut uart_rx_consumer: Consumer<'static, u8>;
