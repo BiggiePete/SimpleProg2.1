@@ -377,6 +377,16 @@ impl<Clk: BidirPin, Dio: BidirPin, Rst: BidirPin, D: Delay> SwdBits<'_, Clk, Dio
             };
             self.idle_cycle(config);
             self.dio.write(true);
+            let log_data = match &result {
+                Ok(value) => *value,
+                Err(_) => 0,
+            };
+            crate::usb_log::log_swd_transfer(
+                request.bits(),
+                ack,
+                log_data,
+                request.contains(SwdRequest::RnW),
+            );
             return result;
         }
 
@@ -395,6 +405,12 @@ impl<Clk: BidirPin, Dio: BidirPin, Rst: BidirPin, D: Delay> SwdBits<'_, Clk, Dio
                 }
             }
             self.dio.write(true);
+            crate::usb_log::log_swd_transfer(
+                request.bits(),
+                ack,
+                0,
+                request.contains(SwdRequest::RnW),
+            );
             return Err(DapError::SwdError(ack));
         }
 
@@ -405,6 +421,12 @@ impl<Clk: BidirPin, Dio: BidirPin, Rst: BidirPin, D: Delay> SwdBits<'_, Clk, Dio
         }
         self.dio_to_output(false);
         self.dio.write(true);
+        crate::usb_log::log_swd_transfer(
+            request.bits(),
+            ack,
+            0,
+            request.contains(SwdRequest::RnW),
+        );
         Err(DapError::SwdError(ack))
     }
 }

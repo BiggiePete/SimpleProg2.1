@@ -66,6 +66,24 @@ where
         &mut self.transport
     }
 
+    /// Deliver any response packet that is buffered but could not be sent
+    /// yet (the IN endpoint was NAKing). Safe to call at any time; a no-op
+    /// while a command is still being executed.
+    pub fn flush(&mut self) {
+        let _ = self.send_next_packet();
+    }
+
+    /// The command dispatcher (shared access).
+    pub fn dispatcher(&self) -> &Dispatcher {
+        &self.dispatcher
+    }
+
+    /// The command dispatcher (exclusive access, e.g. to adjust the
+    /// configuration or install a yield callback).
+    pub fn dispatcher_mut(&mut self) -> &mut Dispatcher {
+        &mut self.dispatcher
+    }
+
     pub fn process(&mut self) -> core::result::Result<(), DapError> {
         self.process_out_packet().ok();
 
@@ -109,6 +127,12 @@ where
                     &mut response[1..],
                 ) {
                     Ok((request_processed, response_generated)) => {
+                        crate::usb_log::log_dap_command(
+                            command_byte,
+                            request_processed,
+                            response_generated,
+                            &response[1..1 + response_generated.min(MAX_PACKET_SIZE - 1)],
+                        );
                         bytes_processed += request_processed;
                         if MAX_PACKET_SIZE < response_generated {
                             // Cannot send more than MAX_PACKET_SIZE bytes.

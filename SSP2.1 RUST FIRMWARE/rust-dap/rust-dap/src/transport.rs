@@ -124,6 +124,12 @@ pub struct DapConfig {
     /// (e.g. DAP_SWJ_Pins wait_us) and target clock frequencies into
     /// delay cycles.
     pub core_clock_hz: u32,
+    /// Optional callback invoked from inside long-running commands (WAIT
+    /// retries, block transfers) so the firmware can service the USB stack
+    /// — flush a buffered response, keep host timeouts fed — while
+    /// `CmsisDap::process()` is still executing. The argument is reserved
+    /// for future use (transfers completed); current callers pass zero.
+    pub yield_callback: Option<fn(u32)>,
 }
 
 impl Default for DapConfig {
@@ -136,6 +142,7 @@ impl Default for DapConfig {
             match_mask: 0xffff_ffff,
             match_retry_count: 5,
             core_clock_hz: 125_000_000,
+            yield_callback: None,
         }
     }
 }

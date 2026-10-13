@@ -32,9 +32,28 @@ use num_enum::TryFromPrimitive;
 
 type CommandResult = Result<(usize, usize), DapError>;
 
+/// Upper bound on cumulative WAIT retries per DAP command.
+///
+/// The per-transfer retry count is host-configurable (DAP_TransferConfigure
+/// may set it as high as 65535) and a block transfer retries each word, so a
+/// stuck target could keep one command spinning well past probe-rs's 1 s USB
+/// timeout and the ~1 s IWDG window (fed once per main-loop pass). 300
+/// retries is a few milliseconds of wire time — generous for a live target
+/// that recovers from WAIT, instant for a dead one.
+const MAX_COMMAND_RETRY_BUDGET: u32 = 300;
+
 pub struct Dispatcher {
     config: DapConfig,
     active: Option<ActivePort>,
+    /// Cumulative diagnostics: transfers executed.
+    transfers: u32,
+    /// Cumulative diagnostics: transfers that returned an error (WAIT
+    /// included — a WAIT that later succeeds still shows up here).
+    errors: u32,
+    /// Cumulative diagnostics: WAIT retries.
+    retries: u32,
+    /// Remaining WAIT retries for the command currently being executed.
+    retry_budget: u32,
 }
 
 impl Dispatcher {
@@ -42,11 +61,25 @@ impl Dispatcher {
         Self {
             config,
             active: None,
+            transfers: 0,
+            errors: 0,
+            retries: 0,
+            retry_budget: MAX_COMMAND_RETRY_BUDGET,
         }
     }
 
     pub fn config(&self) -> &DapConfig {
         &self.config
+    }
+
+    pub fn config_mut(&mut self) -> &mut DapConfig {
+        &mut self.config
+    }
+
+    /// Cumulative counters `(transfers, errors, WAIT retries)` for
+    /// diagnostics (`monitor diag`).
+    pub fn diagnostics(&self) -> (u32, u32, u32) {
+        (self.transfers, self.errors, self.retries)
     }
 
     pub fn active_port(&self) -> Option<ActivePort> {
@@ -64,6 +97,7 @@ impl Dispatcher {
         request: &[u8],
         response: &mut [u8],
     ) -> CommandResult {
+        self.retry_budget = MAX_COMMAND_RETRY_BUDGET;
         match command {
             DapCommandId::Info => self.dap_info(transport, max_packet_size, request, response),
             DapCommandId::HostStatus => self.host_status(request, response),
@@ -180,6 +214,12 @@ impl Dispatcher {
         response[0] = match transport.connect(port, &self.config) {
             Ok(active) => {
                 self.active = Some(active);
+                crate::usb_log::log_dap_connect(
+                    active as u8,
+                    self.config.swd.clock_wait_cycles,
+                    self.config.swd.turn_around_cycles,
+                    self.config.swd.idle_cycles,
+                );
                 match active {
                     ActivePort::Swd => 1,
                     ActivePort::Jtag => 2,
@@ -225,13 +265,18 @@ impl Dispatcher {
         request: SwdRequest,
         data: u32,
     ) -> Result<u32, DapError> {
-        match self.active {
+        self.transfers += 1;
+        let result = match self.active {
             Some(ActivePort::Swd) => transport.swd_transfer(&self.config, request, data),
             Some(ActivePort::Jtag) => {
                 transport.jtag_transfer(&self.config, dap_index, request, data)
             }
             None => Err(DapError::NotSupported),
+        };
+        if result.is_err() {
+            self.errors += 1;
         }
+        result
     }
 
     /// Transfer with the WAIT-retry policy applied.
@@ -250,10 +295,24 @@ impl Dispatcher {
                     if err != DAP_TRANSFER_WAIT || retry_count == self.config.retry_count {
                         break Err(DapError::SwdError(err));
                     }
+                    if self.retry_budget == 0 {
+                        break Err(DapError::ExceedRetryCount);
+                    }
+                    self.retry_budget -= 1;
+                    self.retries += 1;
                     retry_count += 1;
+                    self.yield_to_usb();
                 }
                 Err(err) => break Err(err),
             }
+        }
+    }
+
+    /// Give the firmware a chance to service USB (via the configured yield
+    /// callback) while a long command runs.
+    fn yield_to_usb(&self) {
+        if let Some(callback) = self.config.yield_callback {
+            callback(0);
         }
     }
 
@@ -496,6 +555,7 @@ impl Dispatcher {
                 self.transfer_with_retry(transport, dap_index, swd_request, 0)?;
             }
             while request_count > 0 {
+                self.yield_to_usb();
                 request_count -= 1;
                 let swd_request = if request_count == 0 && swd_request.contains(SwdRequest::APnDP) {
                     SwdRequest::RDBUFF | SwdRequest::RnW
@@ -509,6 +569,7 @@ impl Dispatcher {
         } else {
             // Write access.
             while request_count > 0 {
+                self.yield_to_usb();
                 request_count -= 1;
                 let data = read_u32(request);
                 self.transfer_with_retry(transport, dap_index, swd_request, data)?;
@@ -552,11 +613,14 @@ impl Dispatcher {
             return Err(DapError::InvalidCommand);
         }
         let clock_hz = u32::from_le_bytes(request[0..4].try_into().unwrap());
-        response[0] = if transport.swj_clock(&mut self.config, clock_hz).is_ok() {
-            DAP_OK
-        } else {
-            DAP_ERROR
-        };
+        let ok = transport.swj_clock(&mut self.config, clock_hz).is_ok();
+        response[0] = if ok { DAP_OK } else { DAP_ERROR };
+        crate::usb_log::log_dap_swj_clock(
+            clock_hz,
+            self.config.swd.clock_wait_cycles,
+            self.config.swd.turn_around_cycles,
+            self.config.swd.idle_cycles,
+        );
         Ok((4, 1))
     }
 
@@ -577,6 +641,7 @@ impl Dispatcher {
         let count_bytes = (count + 7) >> 3;
         if request.len() > count_bytes {
             transport.swj_sequence(&self.config, count, &request[1..count_bytes + 1])?;
+            crate::usb_log::log_dap_swj_sequence(count);
             response[0] = DAP_OK;
             Ok((count_bytes + 1, 1))
         } else {
@@ -1212,5 +1277,129 @@ mod test {
                 cmd
             );
         }
+    }
+
+    #[test]
+    fn transfer_six_item_batch_ending_in_ap_read_returns_word() {
+        // The exact batch shape captured from a probe-rs STM32L471 chip
+        // erase: six transfers — five AP writes and one AP read. The read is
+        // *posted*, so its word only reaches the host through the trailing
+        // RDBUFF flush that ends the batch. Without that flush the response
+        // was `[count=6, OK]` with no data word, and probe-rs aborted with
+        // "Not enough data in response from probe" (the `[05 06 01]` bug).
+        let mut t = MockTransport::with_results(&[
+            Ok(0),           // TAR write
+            Ok(0),           // DRW write
+            Ok(0),           // TAR write
+            Ok(0),           // DRW write
+            Ok(0),           // DRW write
+            Ok(0),           // AP read issued (posted)
+            Ok(0x0003_0003), // RDBUFF returns the posted word (captured value)
+        ]);
+        let mut d = connected_dispatcher(&mut t);
+        let request = [
+            0u8, 6, // dap_index, transfer count
+            0x05, 0, 0, 0, 0, // AP write + data
+            0x0d, 0, 0, 0, 0, // AP write + data
+            0x05, 0, 0, 0, 0, // AP write + data
+            0x0d, 0, 0, 0, 0, // AP write + data
+            0x05, 0, 0, 0, 0, // AP write + data
+            0x0f, // AP read — posted, flushed via RDBUFF below
+        ];
+        let mut resp = [0u8; 64];
+        let (consumed, produced) = d
+            .execute(&mut t, 64, DapCommandId::Transfer, &request, &mut resp)
+            .unwrap();
+        assert_eq!(consumed, request.len());
+        assert_eq!(resp[0], 6, "six transfers executed");
+        assert_eq!(resp[1], DAP_TRANSFER_OK);
+        assert_eq!(produced, 2 + 4, "header plus exactly one data word");
+        assert_eq!(
+            u32::from_le_bytes(resp[2..6].try_into().unwrap()),
+            0x0003_0003,
+            "the posted AP-read word must be delivered via the trailing RDBUFF flush"
+        );
+        // On the wire the flush is visible as a final RDBUFF read.
+        assert_eq!(t.transfer_log.len(), 7);
+        assert!(t.transfer_log[6].1.contains(SwdRequest::RDBUFF));
+    }
+
+    #[test]
+    fn transfer_abort_drops_undelivered_posted_read() {
+        // When a batch dies mid-flight — here the per-command WAIT-retry
+        // budget is exhausted — a posted AP read that was already issued but
+        // whose result never reached the response must be dropped: the
+        // response count excludes it, the remaining request bytes are still
+        // consumed, and the *next* command sees a clean request/response
+        // pair with no stale word from the aborted batch.
+        //
+        // The budget only matters when the host has configured a large
+        // per-transfer retry count (DAP_TransferConfigure) and the target
+        // sticks on WAIT, so configure one first — that is the exact
+        // real-world combination the bound exists for.
+        let mut results: Vec<Result<u32, DapError>> = vec![Ok(0)];
+        for _ in 0..=MAX_COMMAND_RETRY_BUDGET {
+            results.push(Err(DapError::SwdError(DAP_TRANSFER_WAIT)));
+        }
+        let mut t = MockTransport::with_results(&results);
+        let mut d = dispatcher();
+        let mut resp = [0u8; 8];
+        // idle = 0, retry_count = 1000, match_retry = 0.
+        d.execute(
+            &mut t,
+            64,
+            DapCommandId::TransferConfigure,
+            &[0x00, 0xe8, 0x03, 0x00, 0x00],
+            &mut resp,
+        )
+        .unwrap();
+        assert_eq!(resp[0], DAP_OK);
+        d.execute(&mut t, 64, DapCommandId::Connect, &[1], &mut resp)
+            .unwrap();
+        assert_eq!(resp[0], 1);
+
+        let request = [0u8, 3, 0x0f, 0x02, 0x02]; // AP read (posted) + 2 DP reads
+        let mut resp = [0u8; 64];
+        let (consumed, produced) = d
+            .execute(&mut t, 64, DapCommandId::Transfer, &request, &mut resp)
+            .unwrap();
+        assert_eq!(
+            consumed,
+            request.len(),
+            "trailing requests must be consumed even when the batch aborts"
+        );
+        assert_eq!(resp[0], 1, "only the posted-read issue is counted");
+        assert_ne!(resp[1], DAP_TRANSFER_OK);
+        assert_eq!(
+            produced, 2,
+            "the undelivered posted read must contribute no data word"
+        );
+        assert_eq!(
+            d.diagnostics(),
+            (
+                2 + MAX_COMMAND_RETRY_BUDGET,
+                1 + MAX_COMMAND_RETRY_BUDGET,
+                MAX_COMMAND_RETRY_BUDGET
+            ),
+            "transfers = 1 issue + 301 read-out attempts, errors = 301 \
+             WAITs, retries = 300 (the budget bound)"
+        );
+
+        // A fresh command runs cleanly: its own result arrives, unmarred by
+        // the dropped posted read.
+        let request2 = [0u8, 1, 0x02];
+        let mut resp2 = [0u8; 64];
+        let (consumed2, produced2) = d
+            .execute(&mut t, 64, DapCommandId::Transfer, &request2, &mut resp2)
+            .unwrap();
+        assert_eq!(consumed2, request2.len());
+        assert_eq!(resp2[0], 1);
+        assert_eq!(resp2[1], DAP_TRANSFER_OK);
+        assert_eq!(produced2, 2 + 4);
+        assert_eq!(
+            u32::from_le_bytes(resp2[2..6].try_into().unwrap()),
+            0x1234_5678,
+            "the next command's word must be its own — no stale posted word"
+        );
     }
 }

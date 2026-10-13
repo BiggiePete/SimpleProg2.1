@@ -23,6 +23,7 @@ mod dispatcher;
 mod interface;
 mod transport;
 mod usb;
+pub mod usb_log;
 
 pub use crate::cmsis_dap::*;
 pub use crate::dispatcher::Dispatcher;
