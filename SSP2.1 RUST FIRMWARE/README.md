@@ -131,6 +131,10 @@ USART2 (PA2=TX, PA3=RX):
 - Defaults before the host configures the port: 9600 8N1.
 - Target→host data is only forwarded while the host asserts DTR (i.e. the
   port is open); data received while the port is closed is discarded.
+- The probe's `[DAP]`/`[SWD]` diagnostic log is **off by default** so the
+  port carries only target UART traffic. Type `!!log` + Enter to toggle
+  it on (type it again to turn it off); the `!programmer help` command
+  lists it with the other port commands.
 
 ## Debug notes
 

@@ -23,6 +23,11 @@ use cortex_m::asm;
 // Global flag to request USB polling during long DAP operations
 static USB_POLL_REQUESTED: AtomicBool = AtomicBool::new(false);
 
+// Forward the [DAP]/[SWD] diagnostic log to the CDC-ACM port. Off by
+// default so the port is clean for target UART traffic; toggled with
+// the `!!log` command (see handle_debug_command).
+static LOG_FORWARD: AtomicBool = AtomicBool::new(false);
+
 // Mirror of rust-dap's internal HALF_CLOCK_OVERHEAD_CYCLES, used
 // only to display the approximate SWD clock in `!programmer diag`.
 const HALF_CLOCK_OVERHEAD: u32 = 120;
@@ -386,6 +391,22 @@ fn handle_debug_command(
     usb_dap: &mut CmsisDap<'_, UsbBusType, SwdTransport, DAP_PACKET_SIZE>,
 ) {
     let cmd = cmd.trim();
+
+    // `!!log` toggles forwarding of the [DAP]/[SWD] diagnostic log to
+    // this port. Off by default so target UART data has the port to
+    // itself; type it again to turn it back off.
+    if cmd == "!!log" || cmd.starts_with("!!log ") {
+        let on = !LOG_FORWARD.load(Ordering::Relaxed);
+        LOG_FORWARD.store(on, Ordering::Relaxed);
+        let msg: &[u8] = if on {
+            b"[log] forwarding enabled (type !!log to disable)\r\n"
+        } else {
+            b"[log] forwarding disabled\r\n"
+        };
+        let _ = usb_serial.write(msg);
+        return;
+    }
+
     if !cmd.starts_with("!programmer") {
         return;
     }
@@ -420,7 +441,8 @@ fn handle_debug_command(
                   !programmer connect     - Connect to target (SWD)\r\n\
                   !programmer disconnect  - Disconnect from target\r\n\
                   !programmer diag        - Show SWD diagnostic counters\r\n\
-                  !programmer swdio       - Read raw SWD pin states\r\n"
+                  !programmer swdio       - Read raw SWD pin states\r\n\
+                  !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n"
             ).ok();
         }
         "status" => {
@@ -755,6 +777,10 @@ fn main() -> ! {
     let mut lc_key_last: (u32, u8, u8, u8) = (DEFAULT_BAUD, 8, 0, 0);
     let mut tx_backlog: Queue<u8, 256> = Queue::new();
     let mut pending_in: Queue<u8, 64> = Queue::new();
+    // Staged [DAP]/[SWD] log bytes the CDC IN endpoint would not accept
+    // this pass; holding them (instead of dropping) keeps lines intact.
+    let mut log_stage = [0u8; 128];
+    let mut log_stage_len = 0usize;
     let mut led_active = false;
     let mut activity = 0u32;
     let mut read_buf = [0u8; 64];
@@ -772,17 +798,6 @@ fn main() -> ! {
         //    (CmsisDap's OUT data is collected here).
         let bus_activity = usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
 
-        // 1b. Drain the probe's SWD/CMSIS-DAP log onto the CDC-ACM port
-        //     so a terminal can watch what the probe is doing in real
-        //     time — no special command needed.
-        if rust_dap::usb_log::log_pending() > 0 {
-            let mut log_buf = [0u8; 64];
-            let n = rust_dap::usb_log::log_take(&mut log_buf);
-            if n > 0 {
-                usb_serial.write(&log_buf[..n]).ok();
-            }
-        }
-
         // 2. Execute at most one pending CMSIS-DAP command. (The USB stack is
         //    not polled for the duration of the transfer; the USART interrupt
         //    keeps running, and step 4 absorbs up to 256 bytes meanwhile.)
@@ -795,14 +810,27 @@ fn main() -> ! {
             usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
         }
 
-        // 2c. Drain the log again: a single executed command appends
-        //     dozens of [SWD]/[DAP] lines, and the CDC endpoint only
-        //     accepts 64 bytes per pass.
-        if rust_dap::usb_log::log_pending() > 0 {
-            let mut log_buf = [0u8; 64];
-            let n = rust_dap::usb_log::log_take(&mut log_buf);
-            if n > 0 {
-                usb_serial.write(&log_buf[..n]).ok();
+        // 2c. Drain the [DAP]/[SWD] log onto the CDC port — only when the
+        //     user asked for it with `!!log`, so the port stays clean for
+        //     target UART traffic by default. A staging buffer holds bytes
+        //     the endpoint would not take this pass: dropping a partial
+        //     write (as the old direct write did) tears lines mid-stream.
+        if LOG_FORWARD.load(Ordering::Relaxed) {
+            // Refill the staging buffer from the ring.
+            if log_stage_len < log_stage.len() {
+                let n = rust_dap::usb_log::log_take(&mut log_stage[log_stage_len..]);
+                log_stage_len += n;
+            }
+            // Push as much as the endpoint accepts this pass; the rest
+            // stays staged so no bytes (or line fragments) are lost.
+            if log_stage_len > 0 {
+                match usb_serial.write(&log_stage[..log_stage_len]) {
+                    Ok(written) => {
+                        log_stage.copy_within(written..log_stage_len, 0);
+                        log_stage_len -= written;
+                    }
+                    Err(_) => {} // endpoint full — retry next loop
+                }
             }
         }
 
