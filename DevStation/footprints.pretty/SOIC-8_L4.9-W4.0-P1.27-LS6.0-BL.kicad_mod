@@ -1,4 +1,9 @@
 (module SOIC-8_L4.9-W4.0-P1.27-LS6.0-BL (layer F.Cu)
+  (fp_line (start -2.576355 1.5214233) (end -2.576355 -1.5213623) (stroke (width 0.15240002) (type solid)) (layer F.SilkS))
+  (fp_line (start -2.576355 -1.5213623) (end 2.5761719 -1.5213623) (stroke (width 0.15240002) (type solid)) (layer F.SilkS))
+  (fp_line (start 2.5761719 -1.5213623) (end 2.5761719 1.5214233) (stroke (width 0.15240002) (type solid)) (layer F.SilkS))
+  (fp_line (start 2.5761719 1.5214233) (end -2.576355 1.5214233) (stroke (width 0.15240002) (type solid)) (layer F.SilkS))
+  (fp_circle (center -2.7200274 4.1149926) (end -2.4700274 4.1149926) (stroke (width 0.15) (type solid)) (layer F.SilkS))
   (model "../3dmodels.3dshapes/SOIC-8_L4.9-W4.0-P1.27-LS6.0-BL.wrl"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))

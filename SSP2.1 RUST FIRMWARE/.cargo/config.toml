@@ -1,0 +1,10 @@
+[build]
+target = "thumbv7m-none-eabi"
+
+[target.thumbv7m-none-eabi]
+# `cargo run` flashes via a CMSIS-DAP / ST-Link probe attached to J2.
+runner = "probe-rs run --chip STM32F103C8Tx"
+rustflags = [
+    # Link cortex-m-rt's linker script; MEMORY comes from build.rs (memory.x).
+    "-C", "link-arg=-Tlink.x",
+]

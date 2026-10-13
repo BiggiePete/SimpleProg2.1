@@ -7203,19 +7203,19 @@
 		(uuid "4e578ccf-b440-483d-8d9a-ec64347f1377")
 	)
 	(no_connect
-		(at 86.36 22.86)
+		(at 83.82 40.64)
 		(uuid "617c94aa-85e4-4fbc-8fa9-a798e18cb834")
 	)
 	(no_connect
-		(at 96.52 43.18)
+		(at 104.14 30.48)
 		(uuid "702bac97-153d-4f3b-afbf-3db9e48acee0")
 	)
 	(no_connect
-		(at 91.44 22.86)
+		(at 83.82 35.56)
 		(uuid "73c55da1-da86-414d-821f-169e4793531d")
 	)
 	(no_connect
-		(at 93.98 22.86)
+		(at 83.82 33.02)
 		(uuid "8aa42883-9460-4c68-9b21-a9501bd4e34d")
 	)
 	(no_connect
@@ -7223,11 +7223,11 @@
 		(uuid "c7135713-0d09-4c89-82ff-0ffff393e332")
 	)
 	(no_connect
-		(at 88.9 43.18)
+		(at 104.14 38.1)
 		(uuid "d121131f-4c8f-48d5-82dc-3690b68c3b53")
 	)
 	(no_connect
-		(at 99.06 22.86)
+		(at 83.82 27.94)
 		(uuid "db086ff0-3b09-41d2-8ef6-2926f21f3de0")
 	)
 	(no_connect
@@ -9787,22 +9787,22 @@
 	)
 	(global_label "TX"
 		(shape input)
-		(at 86.36 43.18 270)
+		(at 104.14 40.64 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "055d21c6-54c2-4b1c-8890-a14cdc96111c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 86.36 48.3423 90)
+			(at 109.3023 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -9875,22 +9875,22 @@
 	)
 	(global_label "RX"
 		(shape input)
-		(at 93.98 43.18 270)
+		(at 104.14 33.02 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "183c138f-1d1b-4dad-b040-683b6886d863")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 93.98 48.6447 90)
+			(at 109.6047 33.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -9919,22 +9919,22 @@
 	)
 	(global_label "TXD"
 		(shape input)
-		(at 88.9 22.86 90)
+		(at 83.82 38.1 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "1b138d2a-c707-4606-bfbc-34f338ec21f5")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 88.9 16.4277 90)
+			(at 77.3877 38.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -10293,22 +10293,22 @@
 	)
 	(global_label "TX"
 		(shape input)
-		(at 99.06 43.18 270)
+		(at 104.14 27.94 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "cd04bb2d-d130-4c59-bd8e-90789e08324d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 99.06 48.3423 90)
+			(at 109.3023 27.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -10359,22 +10359,22 @@
 	)
 	(global_label "RXD"
 		(shape input)
-		(at 96.52 22.86 90)
+		(at 83.82 30.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left)
+			(justify right)
 		)
 		(uuid "d05cc743-9910-48cd-b64b-e114ab002724")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 96.52 16.1253 90)
+			(at 77.0853 30.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 				(hide yes)
 			)
 		)
@@ -10513,22 +10513,22 @@
 	)
 	(global_label "RX"
 		(shape input)
-		(at 91.44 43.18 270)
+		(at 104.14 35.56 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
 		(uuid "fc95a28f-f1b6-4284-a6ff-fedc97163ae6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 91.44 48.6447 90)
+			(at 109.6047 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 				(hide yes)
 			)
 		)
@@ -18514,7 +18514,7 @@
 	(symbol
 		(lib_name "K3-2268D-F1_1")
 		(lib_id "lib:K3-2268D-F1")
-		(at 92.71 33.02 0)
+		(at 93.98 34.29 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -18523,7 +18523,7 @@
 		(fields_autoplaced yes)
 		(uuid "d16e73c0-dee6-448b-b118-89aa384aa8d2")
 		(property "Reference" "SW1"
-			(at 100.33 31.7499 0)
+			(at 92.7099 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18532,7 +18532,7 @@
 			)
 		)
 		(property "Value" "K3-2268D-F1"
-			(at 100.33 34.2899 0)
+			(at 95.2499 26.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18541,7 +18541,7 @@
 			)
 		)
 		(property "Footprint" "SW-TH_K3-2268D-F1"
-			(at 92.71 33.02 0)
+			(at 93.98 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18550,7 +18550,7 @@
 			)
 		)
 		(property "Datasheet" "https://lcsc.com/product-detail/Toggle-Switches_4P2T-Switch-14-3mm-3-5mm_C128958.html"
-			(at 92.71 33.02 0)
+			(at 93.98 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18559,7 +18559,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 92.71 33.02 0)
+			(at 93.98 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18568,7 +18568,7 @@
 			)
 		)
 		(property "LCSC Part" "C128958"
-			(at 92.71 33.02 0)
+			(at 93.98 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18577,7 +18577,7 @@
 			)
 		)
 		(property "Extended" "true"
-			(at 92.71 33.02 0)
+			(at 93.98 34.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)

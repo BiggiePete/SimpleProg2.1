@@ -1,0 +1,39 @@
+[package]
+name = "ssp21_rfw"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+
+# STM32F103C8T6. The `stm32f103` feature on the HAL also enables the
+# `stm32-usbd` usb-device bus driver. `rt` on the PAC provides the device
+# interrupt vector table (needed for the USART2 RX interrupt handler).
+stm32f1 = { version = "0.16", features = ["rt", "stm32f103"] }
+stm32f1xx-hal = { version = "0.11", features = ["stm32f103"] }
+
+# USB stack. rust-dap's CMSIS-DAP class is a usb-device `UsbClass`, so this
+# must be the same crate. The 256-byte control buffer is required for the
+# MS OS 2.0 descriptors (driverless WinUSB binding on Windows).
+usb-device = { version = "0.3", features = ["control-buffer-256"] }
+usbd-serial = "0.2"
+
+# CMSIS-DAP protocol core (vendored copy of https://github.com/ciniml/rust-dap)
+rust-dap = { path = "rust-dap/rust-dap" }
+
+heapless = "0.9"
+nb = "1"
+embedded-hal = "1.0"
+
+
+
+
+[profile.release]
+opt-level = "z"        # Optimize for the smallest code size (use "s" as a slightly less aggressive alternative)
+lto = true             # Enable Link Time Optimization (full/fat LTO across the whole program)
+codegen-units = 1      # Reduce code generation units to 1 to allow full optimization
+panic = "abort"        # Abort on panic to remove stack unwinding code
+debug = false
+strip = true           # Automatically strip symbols and debug info from the binary

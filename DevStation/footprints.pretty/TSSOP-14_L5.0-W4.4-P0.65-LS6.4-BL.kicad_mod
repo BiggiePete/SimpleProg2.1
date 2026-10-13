@@ -1,4 +1,10 @@
 (module TSSOP-14_L5.0-W4.4-P0.65-LS6.4-BL (layer F.Cu)
+  (fp_line (start 2.4999847 -1.7432861) (end 2.4999847 1.7401428) (stroke (width 0.254) (type solid)) (layer F.SilkS))
+  (fp_line (start -2.5146027 -0.6858139) (end -2.5146027 -1.7432861) (stroke (width 0.254) (type solid)) (layer F.SilkS))
+  (fp_line (start -2.5146027 1.6001892) (end -2.5146027 0.6857834) (stroke (width 0.254) (type solid)) (layer F.SilkS))
+  (fp_line (start -2.5146027 1.7401428) (end 2.4999847 1.7401428) (stroke (width 0.254) (type solid)) (layer F.SilkS))
+  (fp_line (start -2.5146027 -1.7432861) (end 2.4999847 -1.7432861) (stroke (width 0.254) (type solid)) (layer F.SilkS))
+  (fp_circle (center -2.649966 4.1500854) (end -2.399966 4.1500854) (stroke (width 0.15) (type solid)) (layer F.SilkS))
   (model "../3dmodels.3dshapes/TSSOP-14_L5.0-W4.4-H1.0-LS6.4-P0.65.wrl"
     (offset (xyz 0 0 0))
     (scale (xyz 1 1 1))

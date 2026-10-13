@@ -1,0 +1,3326 @@
+[DAP] connect port=00 wait=00000018 turn=01 idle=00
+[DAP] swj_clock req=000f4240 -> wait=00000018 turn=01 idle=00
+[DAP] swj_seq bits=0033
+[DAP] swj_seq bits=0010
+[DAP] swj_seq bits=0036
+[SWD] req=02 ack=01 data=2ba01477
+[SWD] req=00 ack=01
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=08 ack=01
+[SWD] req=02 ack=01 data=2ba01477
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=00 ack=01
+[SWD] req=04 ack=01
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=06 ack=01 data=f0000f40
+[SWD] req=04 ack=01
+[SWD] req=06 ack=01 data=f0000f40
+[SWD] req=06 ack=01 data=f0000f40
+[SWD] req=02 ack=01 data=2ba01477
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=08 ack=02
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e a[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] [SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=10110021
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=10110021
+[SWD] [SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=08 ack=02
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000260
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000260
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0201000d
+[SWD] req=0e ack=01 data=0203000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0203000f
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=00000008
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000008
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=01000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01000000
+[SWD] req=0e ack=01 data=00000001
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000001
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=fffff[SWD] req=05 ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=fffffffe
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] [SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] re ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ackreq=0e ack=01 data=fffffffe
+[SWD] req=0d ack=01
+[SWD] req=0d ackq=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=fffffffe
+[SWD] re[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e aq=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 [SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWDq=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 da00000
+[SWD] req=0e ack=01 data=fffffffe
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] re=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=fffffffe
+[SWD] req=0d ack=01
+[SWD] req=0d ack[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] r ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=fffffffe
+[SWD] req=05[SWD] req=0f ack=01 data=fffffffe
+[SWD] req=0f ack=01 data=be00be00
+[SWD] req=0f ack=01 data=8f4ff3bf
+[SWD] req=0f ack=01 data=487a4770
+[SWD] req=0f ack=01 data=497a6800
+[SWD] req=0f ack=01 da0f ack=01 data=6a004874
+[SWD] req=0f ack=01 data=0fc00280
+[SWD] req=0f ack=01 data=b5004770
+[SWD] req=0e ack=01 data=f7ff4602
+[S8
+[SWD] req=0f ack=01 data=f7ffd108
+[SWD] req=0f ack=01 data=280data=bd002000
+[SWD] req=0f ack=01 data=4602b500
+[SWD] req=0f ack[SWD] req=0f ack=01 data=d5f90311
+[SWD] req=0f ack=01 data=300131 data=03c06a00
+[SWD] req=0f ack=01 data=4862d406
+[SWD] req=0f a[SWD] req=0f ack=01 data=614807c0
+[SWD] req=0f ack=01 data=47702000
+[SWD] req=0f ack=01 data=47702001
+[SWD] req=0f ack=01 data=41 data=61414311
+[SWD] req=0f ack=01 data=4a544956
+[SWD] req=0f areq=0f ack=01 data=b5104770
+[SWD] req=0e ack=01 data=f7ff4604
+[SWD] req=0f ack=01 data=f7ff4604
+[SWD] req=0f ack=01 data=4603ff944ffb5
+[SWD] req=0f ack=01 data=610c4c48
+[SWD] req=0f ack=01 da0f ack=01 data=4a434845
+[SWD] req=0f ack=01 data=6010e000
+[SWD] req=0f ack=01 data=03db690b
+[SWD] req=0e ack=01 data=2000d4fb
+[S1610c
+[SWD] req=0f ack=01 data=b5f0bd10
+[SWD] req=0f ack=01 data ack=01 data=6813d315
+[SWD] req=0f ack=01 data=68536003
+[SWD] re[SWD] req=0f ack=01 data=4c348f4f
+[SWD] req=0f ack=01 data=4b2a4d31
+[SWD] req=0f ack=01 data=602ce000
+[SWD] req=0f ack=01 data=03ff691f
+[SWD] req=0f ack=01 data=691bd4fb
+[SWD] req=0f ack=01 dack=01 data=7814e004
+[SWD] req=0f ack=01 data=1c52009d
+[SWD] req=req=0f ack=01 data=24ff2300
+[SWD] req=0e ack=01 data=1a6d2508
+[SWD] req=0f ack=01 data=1a6d2508
+[SWD] req=0f ack=01 data=185fe001 data=04099c03
+[SWD] req=0f ack=01 data=19090624
+[SWD] req=0f a0f ack=01 data=18c9021b
+[SWD] req=0f ack=01 data=9c079b06
+[SWD] req=0f ack=01 data=0624041b
+[SWD] req=0e ack=01 data=18c9191b
+[Sdata=4c0d691b
+[SWD] req=0f ack=01 data=d0054223
+[SWD] req=0f ack=01 data=480b4906
+[SWD] req=0f ack=01 data=20016108
+[SWD] req=0f000
+[SWD] req=0f ack=01 data=000002ff
+[SWD] req=0f ack=01 data=4ta=0000c3fa
+[SWD] req=0f ack=01 data=00005555
+[SWD] req=0f ack=1 data=40003000
+[SWD] req=0f ack=01 data=00000fff
+[SWD] req=0f a[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] re ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ackreq=0e ack=01 data=00000000
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+ ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=0d ack=01
+[SWD] req=0d ack] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] rq=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e a] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] re ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ackdata=00000000
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=0d ack[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SW[SWD] req=05 ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] [SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e a[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=0=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=0103000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0103000f
+[SWD] req=0e ack=01 data=00000001
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000001
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=20000094
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=20000094
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=01030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01030003
+[SWD] req=0e ack=01 data=00000003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000003
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=2000001c
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=2000001c
+[SWD] req=0f ack=01 data=2000001c
+[SWD] req=0f ack=01 data=20000000
+[SWD] req=0e ack=01 data=2000be00
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=2000be00
+[SWD] req=0e ack=01 data=2000be56
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=2000be56
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=000=00030003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=000=00030003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=200000f6
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=200000f6
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=200000f6
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=0103000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0103000f
+[SWD] req=0e ack=01 data=00000001
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000001
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=000[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=200000f8
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=200000f8
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=200000f8
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=0003000f
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=0003000f
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01010001
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01010001
+[SWD] req=0e ack=01 data=01030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=01030003
+[SWD] req=0e ack=01 data=00000003
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000003
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=2000001c
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0e ack=02 data=00000000
+[SWD] req=0e ack=01 data=2000001c
+[SWD] req=0f ack=01 data=2000001c
+[SWD] req=0f ack=01 data=20000000
+[SWD] req=0e ack=01 data=2000be00
+[SWD] req=05 ack=01
+[SWD] req=00 ack=01
+[SWD] req=0e ack=01 data=2000be00
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=2000be00
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000050
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000050
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00030003
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00030003
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=08 ack=02
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e a[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=00000261
+[SWD] req=05 ack=01
+[SWD] req=0f ack=02 data=00000000
+[SWD] req=0f ack=01 data=00000261
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=0f ack=01 data=00000000
+[SWD] req=0e ack=01 data=24770011
+[SWD] req=08 ack=01
+[SWD] req=03 ack=01 data=24770011
+[SWD] req=0e ack=01 data=23000052
+[SWD] req=08 ack=01
+[SWD] req=07 ack=01 data=23000052
+[SWD] req=0e ack=01 data=00000000
+[SWD] req=08 ack=01
+[SWD] req=01 ack=01
+[SWD] req=05 ack=01
+[SWD] req=0d ack=01
+[SWD] req=08 ack=02
+[SWD] req=08 ack=01
+[SWD] req=04 ack=01
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
+[SWD] req=06 ack=01 data=20000040
