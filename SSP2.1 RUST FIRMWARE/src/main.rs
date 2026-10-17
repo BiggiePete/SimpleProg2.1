@@ -63,16 +63,14 @@ use stm32f1xx_hal::serial::{
     self, Config as UartConfig, Event as UartEvent, Parity, Rx, StopBits, WordLength,
 };
 use stm32f1xx_hal::usb::{Peripheral as UsbPeripheral, UsbBus, UsbBusType};
-use usb_device::class_prelude::UsbBusAllocator;
-use usb_device::device::{
-    StringDescriptors, UsbDeviceBuilder, UsbDeviceState, UsbVidPid,
-};
 use usb_device::LangID;
+use usb_device::class_prelude::UsbBusAllocator;
+use usb_device::device::{StringDescriptors, UsbDeviceBuilder, UsbDeviceState, UsbVidPid};
 use usbd_serial::{LineCoding, ParityType, SerialPort, StopBits as LcStopBits};
 
-use rust_dap::bitbang::{BidirPin, BitBangSwd};
-use rust_dap::{CmsisDap, DapConfig, DapIdentity, Delay, DapTransport, ConnectPort, SwjPins};
 use core::fmt::Write;
+use rust_dap::bitbang::{BidirPin, BitBangSwd};
+use rust_dap::{CmsisDap, ConnectPort, DapConfig, DapIdentity, DapTransport, Delay, SwjPins};
 
 // ---------------------------------------------------------------------------
 // Board constants (SSP2.1, see README.md for the full net table)
@@ -357,7 +355,10 @@ fn uart_config_from_line_coding(lc: &LineCoding) -> UartConfig {
         ParityType::Odd => Parity::ParityOdd,
         _ => Parity::ParityNone, // Mark/Space unsupported on F1 → no parity
     };
-    let has_parity = !matches!(lc.parity_type(), ParityType::None | ParityType::Mark | ParityType::Space);
+    let has_parity = !matches!(
+        lc.parity_type(),
+        ParityType::None | ParityType::Mark | ParityType::Space
+    );
 
     // With parity enabled the word is one bit wider: 8 data + parity → 9-bit
     // word, 7 data + parity → 8-bit word. Without parity only 9 is special.
@@ -443,7 +444,8 @@ fn handle_debug_command(
                   !programmer diag        - Show SWD diagnostic counters\r\n\
                   !programmer swdio       - Read raw SWD pin states\r\n\
                   !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n"
-            ).ok();
+            )
+            .ok();
         }
         "status" => {
             let dispatcher = usb_dap.dispatcher();
@@ -462,12 +464,16 @@ fn handle_debug_command(
                 config.identity.packet_count,
                 config.retry_count,
                 config.match_retry_count
-            ).ok();
+            )
+            .ok();
         }
         "pins" => {
             // Read current pin states
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
-            let temp_config = DapConfig { core_clock_hz, ..Default::default() };
+            let temp_config = DapConfig {
+                core_clock_hz,
+                ..Default::default()
+            };
             let pins_result = {
                 let transport = usb_dap.transport();
                 transport.swj_pins(
@@ -488,7 +494,8 @@ fn handle_debug_command(
                         pins.contains(SwjPins::TCK_SWDCLK),
                         pins.contains(SwjPins::TMS_SWDIO),
                         pins.contains(SwjPins::N_RESET)
-                    ).ok();
+                    )
+                    .ok();
                 }
                 Err(e) => {
                     core::write!(response, "Error reading pins: {:?}\r\n", e).ok();
@@ -512,7 +519,8 @@ fn handle_debug_command(
                 config.swd.always_generate_data_phase,
                 config.jtag.idle_cycles,
                 config.jtag.clock_wait_cycles
-            ).ok();
+            )
+            .ok();
         }
         "transport" => {
             let transport = usb_dap.transport();
@@ -526,29 +534,25 @@ fn handle_debug_command(
         }
         "reset" => {
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
-            let temp_config = DapConfig { core_clock_hz, ..Default::default() };
+            let temp_config = DapConfig {
+                core_clock_hz,
+                ..Default::default()
+            };
             let _ = {
                 let transport = usb_dap.transport();
                 // Assert reset (drive low)
-                let _ = transport.swj_pins(
-                    &temp_config,
-                    SwjPins::empty(),
-                    SwjPins::N_RESET,
-                    10000,
-                );
+                let _ = transport.swj_pins(&temp_config, SwjPins::empty(), SwjPins::N_RESET, 10000);
                 // Release reset (drive high via pull-up)
-                transport.swj_pins(
-                    &temp_config,
-                    SwjPins::N_RESET,
-                    SwjPins::N_RESET,
-                    10000,
-                )
+                transport.swj_pins(&temp_config, SwjPins::N_RESET, SwjPins::N_RESET, 10000)
             };
             core::write!(response, "Target reset pulsed\r\n").ok();
         }
         "connect" => {
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
-            let temp_config = DapConfig { core_clock_hz, ..Default::default() };
+            let temp_config = DapConfig {
+                core_clock_hz,
+                ..Default::default()
+            };
             let connect_result = {
                 let transport = usb_dap.transport();
                 transport.connect(ConnectPort::Swd, &temp_config)
@@ -564,7 +568,10 @@ fn handle_debug_command(
         }
         "disconnect" => {
             let core_clock_hz = usb_dap.dispatcher().config().core_clock_hz;
-            let temp_config = DapConfig { core_clock_hz, ..Default::default() };
+            let temp_config = DapConfig {
+                core_clock_hz,
+                ..Default::default()
+            };
             let disconnect_result = {
                 let transport = usb_dap.transport();
                 transport.disconnect(&temp_config)
@@ -603,7 +610,8 @@ fn handle_debug_command(
                 drive as u8,
                 clk as u8,
                 nrst as u8
-            ).ok();
+            )
+            .ok();
         }
         "diag" => {
             let dispatcher = usb_dap.dispatcher();
@@ -635,7 +643,8 @@ fn handle_debug_command(
                 config.swd.turn_around_cycles,
                 config.retry_count,
                 config.match_retry_count
-            ).ok();
+            )
+            .ok();
         }
         _ => {
             core::write!(response, "Unknown command. Use '!programmer help'\r\n").ok();
@@ -861,10 +870,8 @@ fn main() -> ! {
                             debug_cmd_len = 0; // overflow: discard
                         }
                         if byte == b'\n' || byte == b'\r' {
-                            let cmd_str = core::str::from_utf8(
-                                &debug_cmd_buf[..debug_cmd_len],
-                            )
-                            .unwrap_or("");
+                            let cmd_str =
+                                core::str::from_utf8(&debug_cmd_buf[..debug_cmd_len]).unwrap_or("");
                             handle_debug_command(cmd_str, &mut usb_serial, &mut usb_dap);
                             debug_cmd_len = 0;
                             // Flush the response immediately by polling USB
