@@ -670,16 +670,16 @@
       {
         "filename": "Super Simple Prog.kicad_sch",
         "name": "Super Simple Prog",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "30f99583-fafb-404c-94f3-8a7a9cad4a54"
       }
     ],
-    "used_designators": "",
+    "used_designators": "SW1-2,R15-16,D5",
     "variants": []
   },
   "sheets": [
     [
       "30f99583-fafb-404c-94f3-8a7a9cad4a54",
-      "Root"
+      "Super Simple Prog"
     ]
   ],
   "text_variables": {},
