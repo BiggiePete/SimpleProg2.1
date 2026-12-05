@@ -36,7 +36,7 @@ MCU pins used by this firmware (all other pins are left untouched):
 | PB0 | `/RST` | Target reset, open-drain with weak pull-up |
 | PA2 | UART TX | USART2 TX → target RX |
 | PA3 | UART RX | USART2 RX ← target TX |
-| PA9 | LED | Tri-state: hi-Z = off, low = green, high = red |
+| PA9 | LED | Tri-state: hi-Z = off, low = green (COM), high = red (CON). Green is dimmed with a TIM1_CH2 open-drain PWM (`!!led`) |
 | PA11/PA12 | USB D−/D+ | USB full-speed device |
 | PA15 | `RENUM` | USB D+ pull-up switch (high = attached) |
 | PA0 | VCC divider | Target-voltage sense (reserved, unused) |
@@ -131,6 +131,12 @@ USART2 (PA2=TX, PA3=RX):
 - Defaults before the host configures the port: 9600 8N1.
 - Target→host data is only forwarded while the host asserts DTR (i.e. the
   port is open); data received while the port is closed is discarded.
+- Target→host bytes are pushed to the USB endpoint from the main loop on
+  every pass *and* from the rust-dap yield callback, so a long bit-banged
+  `TransferBlock` cannot stall the bridge mid-flash. `!programmer diag`
+  reports the loop rate, the queue depths and the CDC write counters, which
+  tells you at a glance whether bytes are piling up on the device (a slow
+  pump) or draining instantly (in which case any lag is on the host side).
 - The probe's `[DAP]`/`[SWD]` diagnostic log is **off by default** so the
   port carries only target UART traffic. Type `!!log` + Enter to toggle
   it on (type it again to turn it off); the `!programmer help` command
@@ -139,10 +145,16 @@ USART2 (PA2=TX, PA3=RX):
 ## Debug notes
 
 - LED states: off (hi-Z) = not enumerated, green = idle, red = USB activity.
-  Solid red = the firmware panicked; an IWDG watchdog (fed every main-loop
-  pass, ~1 s budget) then resets the MCU so the probe re-enumerates instead
-  of staying dead until a power cycle. Three red blinks right after plugging
-  in mean the previous run tripped that watchdog (panic or wedge).
+  The green level is a TIM1_CH2 PWM in **AF open drain**, so the net is only
+  pulled low for the lit fraction of each period and released (hi-Z)
+  otherwise — the red LED never glows during green. Default brightness is
+  40 %; type `!!led 0` … `!!led 100` on the CDC port to change it live
+  (0 = green off, 100 = the original always-on level). Red stays full
+  brightness. Solid red = the firmware panicked; an IWDG watchdog (fed every
+  main-loop pass, ~1 s budget) then resets the MCU so the probe
+  re-enumerates instead of staying dead until a power cycle. Three red
+  blinks right after plugging in mean the previous run tripped that
+  watchdog (panic or wedge).
 - Firmware version is reported through `DAP_Info` as the crate version plus
   the git revision of this repository (`GIT_REV` from `build.rs`).
 - SWD pins are driven by direct register access (see `RawPin` in

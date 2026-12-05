@@ -8,7 +8,12 @@
 //!   packets) plus a CDC-ACM serial port, bound by the default drivers on
 //!   Windows/macOS/Linux.
 //! * **UART bridge** — CDC-ACM ↔ USART2 (PA2=TX, PA3=RX), RX serviced from
-//!   the USART interrupt so bytes are not lost during long DAP transfers.
+//!   the USART interrupt so bytes are not lost during long DAP transfers,
+//!   and forwarded to the host from the main loop *and* from the DAP yield
+//!   callback so a transfer cannot stall the bridge.
+//! * **Status LED** — PA9 is a tri-state COM/CON pair (hi-Z = off, low =
+//!   green, high = red); green brightness is a TIM1_CH2 open-drain PWM
+//!   settable live with `!!led [0-100]`.
 //!
 //! The USB D+ pull-up is switched by PA15 ("RENUM", through Q1); it is held
 //! open until the stack is built so the host only sees one clean attach.
@@ -16,7 +21,7 @@
 #![no_main]
 
 use core::ptr::{addr_of, addr_of_mut};
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU8, Ordering};
 
 use cortex_m::asm;
 
@@ -49,6 +54,10 @@ fn usb_poll_callback(_transfers_done: u32) {
     USB_POLL_REQUESTED.store(true, Ordering::Relaxed);
     // Also flush any pending response directly
     usb_dap_flush();
+    // A long TransferBlock holds the main loop for its whole duration, so
+    // keep the UART bridge pumping here — otherwise target UART bytes would
+    // sit in the RX queue until the entire flash operation finished.
+    uart_to_usb_pump();
 }
 
 use cortex_m_rt::entry;
@@ -62,6 +71,7 @@ use stm32f1xx_hal::rcc;
 use stm32f1xx_hal::serial::{
     self, Config as UartConfig, Event as UartEvent, Parity, Rx, StopBits, WordLength,
 };
+use stm32f1xx_hal::timer::{Channel as TimerChannel, Timer};
 use stm32f1xx_hal::usb::{Peripheral as UsbPeripheral, UsbBus, UsbBusType};
 use usb_device::LangID;
 use usb_device::class_prelude::UsbBusAllocator;
@@ -206,6 +216,14 @@ impl RawPin {
         self.write(high);
         self.set_cnf_mode(0b0111); // CNF=01 (GP OD), MODE=11 (50 MHz)
     }
+
+    /// Alternate-function open-drain output at 50 MHz — a timer output that
+    /// must be able to *release* the line. The PA9 LED needs hi-Z for "off",
+    /// which push-pull cannot provide, and in this mode the timer's high
+    /// level turns into hi-Z while its low level lights the green LED.
+    fn output_af_open_drain(&self) {
+        self.set_cnf_mode(0b1011); // CNF=10 (AF OD), MODE=11 (50 MHz)
+    }
 }
 
 // Target-side nets --------------------------------------------------------
@@ -308,6 +326,38 @@ const UART_RX_CAP: usize = 256;
 static mut UART_RX_QUEUE: Queue<u8, UART_RX_CAP> = Queue::new();
 static mut UART_RX: Option<UartRx> = None;
 static mut UART_RX_PRODUCER: Option<Producer<'static, u8>> = None;
+static mut UART_RX_CONSUMER: Option<Consumer<'static, u8>> = None;
+
+/// Staging ring between the RX ISR and the CDC IN endpoint: bytes that
+/// arrive while the endpoint is NAKing wait here instead of being dropped.
+const PENDING_IN_CAP: usize = 64;
+static mut PENDING_IN: Queue<u8, PENDING_IN_CAP> = Queue::new();
+
+/// Type-erased pointer to the CDC `SerialPort`, so the DAP yield callback
+/// can pump the bridge from inside a long transfer (same raw-pointer
+/// pattern as `USB_DAP_PTR`; both are only ever used from thread context).
+static mut USB_SERIAL_PTR: *mut () = core::ptr::null_mut();
+
+/// Target→host CDC statistics, reported by `!programmer diag`.
+static CDC_WRITES: AtomicU32 = AtomicU32::new(0);
+static CDC_BLOCKED: AtomicU32 = AtomicU32::new(0);
+/// Main-loop passes per second, reported by `!programmer diag`.
+static LOOP_RATE_HZ: AtomicU32 = AtomicU32::new(0);
+
+/// Green (COM) LED brightness as a percentage of the old full-on level.
+/// Changed live with `!!led [0-100]`; the red activity blip is always
+/// full brightness so it stays visible.
+static LED_GREEN_PERCENT: AtomicU8 = AtomicU8::new(40);
+
+/// How the PA9 LED net is driven at any moment: hi-Z = off, low = green
+/// (COM), high = red (CON / USB activity). Green dimming comes from the
+/// TIM1_CH2 open-drain PWM, red from a plain push-pull high.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum LedMode {
+    Off,
+    Green,
+    Red,
+}
 
 #[interrupt]
 fn USART2() {
@@ -319,6 +369,71 @@ fn USART2() {
         if let (Some(rx), Some(producer)) = (rx.as_mut(), producer.as_mut()) {
             while let Ok(byte) = rx.read() {
                 producer.enqueue(byte).ok(); // drop when the host isn't draining
+            }
+        }
+    }
+}
+
+/// Push target→host bytes into the CDC IN endpoint as soon as the endpoint
+/// will take them.
+///
+/// Runs from the main loop *and* from the DAP yield callback (both in thread
+/// context, never nested), so the bridge keeps flowing even while a long
+/// bit-banged transfer holds the loop. stm32-usbd's `write` arms the IN
+/// endpoint immediately — no `poll` is needed for the packet to go out on
+/// the host's next IN token — so one call can push several packets back to
+/// back until the endpoint NAKs.
+fn uart_to_usb_pump() {
+    unsafe {
+        let serial_ptr = USB_SERIAL_PTR as *mut SerialPort<'static, UsbBusType>;
+        let consumer_slot = &mut *addr_of_mut!(UART_RX_CONSUMER);
+        let (Some(serial), Some(consumer)) = (serial_ptr.as_mut(), consumer_slot.as_mut()) else {
+            return;
+        };
+        let pending_in = &mut *addr_of_mut!(PENDING_IN);
+
+        if !serial.dtr() {
+            // Port closed: drain so the rings can't stall (host is gone).
+            while consumer.dequeue().is_some() {}
+            while pending_in.dequeue().is_some() {}
+            return;
+        }
+
+        // IRQ queue → staging ring.
+        while pending_in.len() < pending_in.capacity() {
+            match consumer.dequeue() {
+                Some(byte) => {
+                    pending_in.enqueue(byte).ok();
+                }
+                None => break,
+            }
+        }
+
+        // Staging ring → USB. Loop so a burst (say, a line that arrived
+        // during a DAP transfer) goes out in one pass instead of one
+        // 64-byte packet per pass.
+        let mut chunk = [0u8; 64];
+        loop {
+            let n = pending_in.len().min(chunk.len());
+            if n == 0 {
+                break;
+            }
+            for (slot, byte) in chunk.iter_mut().zip(pending_in.iter()) {
+                *slot = *byte;
+            }
+            match serial.write(&chunk[..n]) {
+                Ok(written) if written > 0 => {
+                    CDC_WRITES.fetch_add(1, Ordering::Relaxed);
+                    // Dequeue exactly what the endpoint accepted.
+                    for _ in 0..written {
+                        pending_in.dequeue();
+                    }
+                }
+                _ => {
+                    // Endpoint/write buffer full — retry on the next pump.
+                    CDC_BLOCKED.fetch_add(1, Ordering::Relaxed);
+                    break;
+                }
             }
         }
     }
@@ -408,6 +523,26 @@ fn handle_debug_command(
         return;
     }
 
+    // `!!led [0-100]` sets how brightly the green (COM) LED burns while the
+    // port is idle: 0 turns it off, 100 restores the original full-on level.
+    // With no argument it just reports the current setting.
+    if cmd == "!!led" || cmd.starts_with("!!led ") {
+        let arg = cmd["!!led".len()..].trim();
+        if let Ok(percent) = arg.parse::<u16>() {
+            LED_GREEN_PERCENT.store(percent.min(100) as u8, Ordering::Relaxed);
+        }
+        let percent = LED_GREEN_PERCENT.load(Ordering::Relaxed);
+        let mut msg = heapless::String::<64>::new();
+        core::write!(
+            msg,
+            "[led] green brightness: {}% (0 = off, 100 = full)\r\n",
+            percent
+        )
+        .ok();
+        let _ = usb_serial.write(msg.as_bytes());
+        return;
+    }
+
     if !cmd.starts_with("!programmer") {
         return;
     }
@@ -426,7 +561,7 @@ fn handle_debug_command(
         "swdio" | "SWDIO" | "Swdio" => "swdio",
         _ => first_arg,
     };
-    let mut response = heapless::String::<256>::new();
+    let mut response = heapless::String::<512>::new();
 
     match first_arg {
         "help" | "" => {
@@ -443,7 +578,8 @@ fn handle_debug_command(
                   !programmer disconnect  - Disconnect from target\r\n\
                   !programmer diag        - Show SWD diagnostic counters\r\n\
                   !programmer swdio       - Read raw SWD pin states\r\n\
-                  !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n"
+                  !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n\
+                  !!led [0-100]           - Set green (COM) LED brightness\r\n"
             )
             .ok();
         }
@@ -645,6 +781,26 @@ fn handle_debug_command(
                 config.match_retry_count
             )
             .ok();
+            // UART bridge health: if the queues sit at 0 while data lags,
+            // the firmware is draining instantly and the delay is on the
+            // host side; if they hold bytes, the pump is the bottleneck.
+            core::write!(
+                response,
+                "Bridge:\r\n\
+                  Loop rate:   {} Hz\r\n\
+                  UART RX q:   {} / {} bytes\r\n\
+                  Staged IN:   {} / {} bytes\r\n\
+                  CDC writes:  {}\r\n\
+                  CDC blocked: {}\r\n",
+                LOOP_RATE_HZ.load(Ordering::Relaxed),
+                unsafe { (*addr_of!(UART_RX_QUEUE)).len() },
+                UART_RX_CAP,
+                unsafe { (*addr_of!(PENDING_IN)).len() },
+                PENDING_IN_CAP,
+                CDC_WRITES.load(Ordering::Relaxed),
+                CDC_BLOCKED.load(Ordering::Relaxed)
+            )
+            .ok();
         }
         _ => {
             core::write!(response, "Unknown command. Use '!programmer help'\r\n").ok();
@@ -707,6 +863,24 @@ fn main() -> ! {
     // JTDI at reset with an internal pull-up, so make it an output now.
     PIN_USB_CONNECT.output_push_pull(false);
 
+    // PA9 = TIM1_CH2: the COM/CON LED pair is tri-state, so green is dimmed
+    // with an *open-drain* PWM — the timer pulls the net low for the lit
+    // fraction of each period and releases it (hi-Z) the rest, which lights
+    // only the green LED and only in proportion to the duty. The pin goes to
+    // AF open drain while the timer is still off (output released, LED dark)
+    // and stays that way; the LED state machine only swaps the CNF nibble
+    // between AF open drain (green), push-pull high (red) and floating (off).
+    let mut afio = dp.AFIO.constrain(&mut rcc);
+    let led_timer_pin = gpioa.pa9.into_alternate_open_drain(&mut gpioa.crh);
+    let mut led_pwm =
+        Timer::new(dp.TIM1, &mut rcc).pwm_hz(led_timer_pin, &mut afio.mapr, 20_000.Hz());
+    // PWM mode 1 with the default active-high polarity drives the pin high
+    // while CNT < CCR; high in open drain = hi-Z = dark, so CCR = ARR is a
+    // fully released (off) starting duty.
+    let led_max_duty = led_pwm.get_max_duty();
+    led_pwm.set_duty(TimerChannel::C2, led_max_duty);
+    led_pwm.enable(TimerChannel::C2);
+
     // USART2: PA2 = TX (AF push-pull), PA3 = RX (default input).
     let uart_tx_pin = gpioa.pa2.into_alternate_push_pull(&mut gpioa.crl);
     let uart_rx_pin = gpioa.pa3;
@@ -722,12 +896,11 @@ fn main() -> ! {
     unsafe { cortex_m::peripheral::NVIC::unmask(pac::Interrupt::USART2) };
     let (mut uart_tx, uart_rx) = uart.split();
 
-    let mut uart_rx_consumer: Consumer<'static, u8>;
     unsafe {
         addr_of_mut!(UART_RX).write(Some(uart_rx));
         let (producer, consumer) = (&mut *addr_of_mut!(UART_RX_QUEUE)).split();
         addr_of_mut!(UART_RX_PRODUCER).write(Some(producer));
-        uart_rx_consumer = consumer;
+        addr_of_mut!(UART_RX_CONSUMER).write(Some(consumer));
     }
 
     // USB: PA11 = D-, PA12 = D+ (passed to the driver so it owns the pins).
@@ -777,6 +950,9 @@ fn main() -> ! {
     // Set static pointer to CmsisDap for flush callback (lifetime erased via raw pointer)
     unsafe {
         USB_DAP_PTR = &mut usb_dap as *mut _ as *mut ();
+        // Same erasure for the CDC port, so the DAP yield callback can pump
+        // UART data while a long transfer holds the main loop.
+        USB_SERIAL_PTR = &mut usb_serial as *mut _ as *mut ();
     }
 
     // Attach to the host now that the USB stack is built: closing Q1 pulls
@@ -784,17 +960,26 @@ fn main() -> ! {
     asm::delay(SYSCLK_HZ / 100); // ~10 ms of silence so the host re-enumerates
     PIN_USB_CONNECT.write(true);
 
+    // Free-running 1 ms tick for the `!programmer diag` loop-rate readout.
+    // Neither cortex-m-rt nor this HAL config uses SysTick, so it's free.
+    let mut syst = cortex_m::Peripherals::take().unwrap().SYST;
+    syst.set_clock_source(cortex_m::peripheral::syst::SystClkSource::Core);
+    syst.set_reload((SYSCLK_HZ / 1000) - 1); // 1 ms at 72 MHz
+    syst.clear_current();
+    syst.enable_counter();
+
     // Line coding the UART is currently set to. Starts as the firmware
     // default (9600 8N1) which matches usbd-serial's default line coding, so
     // no reconfigure happens until the host actually asks for something else.
     let mut lc_key_last: (u32, u8, u8, u8) = (DEFAULT_BAUD, 8, 0, 0);
     let mut tx_backlog: Queue<u8, 256> = Queue::new();
-    let mut pending_in: Queue<u8, 64> = Queue::new();
     // Staged [DAP]/[SWD] log bytes the CDC IN endpoint would not accept
     // this pass; holding them (instead of dropping) keeps lines intact.
     let mut log_stage = [0u8; 128];
     let mut log_stage_len = 0usize;
-    let mut led_active = false;
+    let mut led_mode = LedMode::Off;
+    let mut led_percent_last = 0u8; // differs from the default: first pass applies it
+    let mut loop_passes: u32 = 0;
     let mut activity = 0u32;
     let mut read_buf = [0u8; 64];
 
@@ -807,23 +992,37 @@ fn main() -> ! {
         //    stops this feed and resets the board within ~1 s.
         watchdog_feed();
 
+        // 0b. Loop-rate bookkeeping for `!programmer diag` (SysTick wraps
+        //     once per millisecond and reading it clears the flag).
+        loop_passes = loop_passes.wrapping_add(1);
+        if syst.has_wrapped() {
+            LOOP_RATE_HZ.store(loop_passes.saturating_mul(1000), Ordering::Relaxed);
+            loop_passes = 0;
+        }
+
         // 1. USB service: control transfers, endpoint events, class callbacks
         //    (CmsisDap's OUT data is collected here).
         let bus_activity = usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
 
-        // 2. Execute at most one pending CMSIS-DAP command. (The USB stack is
+        // 2. Target → host, straight after the USB poll and ahead of any DAP
+        //    work: whatever the ISR captured goes to the CDC endpoint before
+        //    a long command can hold the loop. (The same pump runs from the
+        //    DAP yield callback, so it also flows *during* a TransferBlock.)
+        uart_to_usb_pump();
+
+        // 3. Execute at most one pending CMSIS-DAP command. (The USB stack is
         //    not polled for the duration of the transfer; the USART interrupt
-        //    keeps running, and step 4 absorbs up to 256 bytes meanwhile.)
+        //    keeps running and step 2 keeps forwarding meanwhile.)
         usb_dap.process().ok();
 
-        // 2b. If a long TransferBlock requested a USB poll, service the USB stack
+        // 3b. If a long TransferBlock requested a USB poll, service the USB stack
         //     to prevent host timeouts/NAKs during large flash operations.
         if USB_POLL_REQUESTED.load(Ordering::Relaxed) {
             USB_POLL_REQUESTED.store(false, Ordering::Relaxed);
             usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
         }
 
-        // 2c. Drain the [DAP]/[SWD] log onto the CDC port — only when the
+        // 3c. Drain the [DAP]/[SWD] log onto the CDC port — only when the
         //     user asked for it with `!!log`, so the port stays clean for
         //     target UART traffic by default. A staging buffer holds bytes
         //     the endpoint would not take this pass: dropping a partial
@@ -847,7 +1046,7 @@ fn main() -> ! {
             }
         }
 
-        // 3. Host → target: read CDC-ACM once, then route each byte
+        // 4. Host → target: read CDC-ACM once, then route each byte
         //    either to the UART bridge or to the debug command parser.
         //    (Reading twice in a row would starve the second reader:
         //    the first read consumes all available bytes.)
@@ -896,46 +1095,6 @@ fn main() -> ! {
             }
         }
 
-        // 4. Target → host: IRQ-captured bytes → staging → CDC IN. The staging
-        //    queue holds bytes that arrive while the USB IN buffer is full, so
-        //    a slow host reader can't make us drop data. Only while DTR is
-        //    asserted (otherwise drain so the queues can't stall).
-        if usb_serial.dtr() {
-            // Refill the staging queue from the IRQ queue.
-            while pending_in.capacity() - pending_in.len() > 0 {
-                match uart_rx_consumer.dequeue() {
-                    Some(byte) => {
-                        pending_in.enqueue(byte).ok();
-                    }
-                    None => break,
-                }
-            }
-            // Copy a chunk out of the staging ring and push it into USB.
-            let mut chunk = [0u8; 64];
-            let mut n = 0;
-            for &byte in pending_in.iter() {
-                if n == chunk.len() {
-                    break;
-                }
-                chunk[n] = byte;
-                n += 1;
-            }
-            if n > 0 {
-                match usb_serial.write(&chunk[..n]) {
-                    Ok(written) => {
-                        // Dequeue exactly what the endpoint accepted.
-                        for _ in 0..written {
-                            pending_in.dequeue();
-                        }
-                    }
-                    Err(_) => {} // IN buffer full — retry next loop
-                }
-            }
-        } else {
-            while uart_rx_consumer.dequeue().is_some() {}
-            while pending_in.dequeue().is_some() {}
-        }
-
         // 5. Apply the host's line coding to USART2 when it changes (baud,
         //    parity, stop bits, data bits all count).
         let lc = usb_serial.line_coding();
@@ -963,21 +1122,42 @@ fn main() -> ! {
             }
         }
 
-        // 6. LED: Hi-Z (off) until configured, then green with a red blip
-        //    while USB traffic is in flight.
-        if usb_dev.state() == UsbDeviceState::Configured {
-            if !led_active {
-                PIN_LED.output_push_pull(false); // green
-                led_active = true;
+        // 6. LED: hi-Z (off) until the device configures, dimmed green
+        //    (COM) at idle, red while USB traffic is in flight. Only the
+        //    transitions touch the pin; the green level is TIM1_CH2 in AF
+        //    open drain, where "high" means hi-Z and the low fraction of
+        //    each PWM period is what actually lights the LED.
+        if bus_activity {
+            activity = 30_000;
+        }
+        let want_mode = if usb_dev.state() != UsbDeviceState::Configured {
+            LedMode::Off
+        } else if activity > 0 {
+            LedMode::Red
+        } else {
+            LedMode::Green
+        };
+        activity = activity.saturating_sub(1);
+
+        // Recompute the green duty only when `!!led` changed the percentage.
+        let percent = LED_GREEN_PERCENT.load(Ordering::Relaxed).min(100);
+        if percent != led_percent_last {
+            // Open drain: the net is pulled low for (100 - percent) % of
+            // each period and released (hi-Z) the rest, so that fraction
+            // is what lights the green LED. PWM mode 1 drives the pin high
+            // (released) while CNT < CCR, hence the inversion.
+            let duty = (led_max_duty as u32 * (100 - percent as u32) / 100) as u16;
+            led_pwm.set_duty(TimerChannel::C2, duty);
+            led_percent_last = percent;
+        }
+
+        if want_mode != led_mode {
+            match want_mode {
+                LedMode::Off => PIN_LED.input_floating(),
+                LedMode::Red => PIN_LED.output_push_pull(true),
+                LedMode::Green => PIN_LED.output_af_open_drain(),
             }
-            if bus_activity {
-                activity = 30_000;
-            }
-            PIN_LED.write(activity > 0);
-            activity = activity.saturating_sub(1);
-        } else if led_active {
-            PIN_LED.input_floating();
-            led_active = false;
+            led_mode = want_mode;
         }
     }
 }
