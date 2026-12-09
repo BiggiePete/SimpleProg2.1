@@ -21,7 +21,7 @@
 #![no_main]
 
 use core::ptr::{addr_of, addr_of_mut};
-use core::sync::atomic::{AtomicBool, AtomicU32, AtomicU8, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU8, AtomicU32, Ordering};
 
 use cortex_m::asm;
 
@@ -32,6 +32,10 @@ static USB_POLL_REQUESTED: AtomicBool = AtomicBool::new(false);
 // default so the port is clean for target UART traffic; toggled with
 // the `!!log` command (see handle_debug_command).
 static LOG_FORWARD: AtomicBool = AtomicBool::new(false);
+
+// Set by `!programmer update`; the main loop flushes the reply, detaches USB,
+// records the backup-domain magic and resets into the updater image.
+static UPDATE_REQUESTED: AtomicBool = AtomicBool::new(false);
 
 // Mirror of rust-dap's internal HALF_CLOCK_OVERHEAD_CYCLES, used
 // only to display the approximate SWD clock in `!programmer diag`.
@@ -112,6 +116,27 @@ const RCC_CSR_IWDGRSTF: u32 = 1 << 29;
 /// `RCC_CSR.RMVF` (bit 24) — write 1 to clear all reset flags.
 const RCC_CSR_RMVF: u32 = 1 << 24;
 
+// ---------------------------------------------------------------------------
+// USB updater handoff
+// ---------------------------------------------------------------------------
+//
+// The drag-and-drop updater is a separate image in the top 20 KB of flash.
+// `!programmer update` leaves a magic in the backup domain and resets; the
+// early check in main() jumps to the updater before taking the PAC or
+// starting the watchdog.
+
+/// Reset vector / vector table of the updater image.
+const BOOT_BASE: usize = 0x0800_B000;
+const BOOT_SIZE: usize = 20 * 1024;
+
+/// BKP_DR1 magic. Any non-zero 16-bit value works; this one is easy to spot.
+const BKP_MAGIC: u16 = 0x5AA5;
+
+/// Raw backup-domain registers (RM0008: RCC_APB1ENR, PWR_CR, BKP_DR1).
+const RCC_APB1ENR: usize = 0x4002_101C;
+const PWR_CR: usize = 0x4000_7000;
+const BKP_DR1: usize = 0x4000_6C04;
+
 /// Panic: freeze with the LED solid red and let the watchdog (fed once per
 /// main-loop pass) reset the board ~1 s later, so the probe re-enumerates
 /// instead of staying dead until a power cycle. A steady red LED therefore
@@ -142,6 +167,61 @@ fn watchdog_start() {
 #[inline(always)]
 fn watchdog_feed() {
     unsafe { core::ptr::write_volatile(IWDG_KR as *mut u32, 0xAAAA) }
+}
+
+/// Enable write access to the backup domain (PWREN/BKPEN + DBP). The backup
+/// registers survive a system reset, which is how the updater handoff is
+/// signalled without relying on RAM contents.
+unsafe fn backup_domain_enable() {
+    unsafe {
+        let apb1enr = RCC_APB1ENR as *mut u32;
+        let v = core::ptr::read_volatile(apb1enr);
+        core::ptr::write_volatile(apb1enr, v | (1 << 28) | (1 << 27)); // PWREN | BKPEN
+
+        let pwr_cr = PWR_CR as *mut u32;
+        core::ptr::write_volatile(pwr_cr, core::ptr::read_volatile(pwr_cr) | (1 << 8)); // DBP
+    }
+}
+
+#[inline(always)]
+unsafe fn bkp_magic() -> u16 {
+    unsafe { core::ptr::read_volatile(BKP_DR1 as *const u16) }
+}
+
+#[inline(always)]
+unsafe fn bkp_set(value: u16) {
+    unsafe { core::ptr::write_volatile(BKP_DR1 as *mut u16, value) }
+}
+
+/// Validate the updater's vector table before jumping, so a missing or
+/// corrupt bootloader image cannot lock the board out of its own app.
+fn bootloader_is_valid() -> bool {
+    let sp = unsafe { core::ptr::read_volatile(BOOT_BASE as *const u32) };
+    let rv = unsafe { core::ptr::read_volatile((BOOT_BASE + 4) as *const u32) };
+    let rv_addr = rv & !1;
+    (0x2000_0000..=0x2000_5000).contains(&sp)
+        && sp % 8 == 0
+        && (BOOT_BASE as u32..(BOOT_BASE + BOOT_SIZE) as u32).contains(&rv_addr)
+        && (rv & 1) != 0
+}
+
+/// Hand control to the updater image: set MSP/VTOR and branch to its reset
+/// vector. Called before `pac::Peripherals::take()` so the updater can take
+/// the PAC cleanly.
+unsafe fn jump_to_bootloader() -> ! {
+    unsafe {
+        let sp = core::ptr::read_volatile(BOOT_BASE as *const u32);
+        let rv = core::ptr::read_volatile((BOOT_BASE + 4) as *const u32);
+        cortex_m::interrupt::disable();
+        core::ptr::write_volatile(0xE000_ED08 as *mut u32, BOOT_BASE as u32); // VTOR
+        core::arch::asm!(
+            "msr msp, {sp}",
+            "bx {rv}",
+            sp = in(reg) sp,
+            rv = in(reg) rv,
+            options(noreturn)
+        );
+    }
 }
 
 /// Raw GPIO pin (RM0008: CRL/CRH/IDR/ODR/BSRR/BRR).
@@ -559,6 +639,7 @@ fn handle_debug_command(
         "disconnect" | "DISCONNECT" | "Disconnect" => "disconnect",
         "diag" | "DIAG" | "Diag" => "diag",
         "swdio" | "SWDIO" | "Swdio" => "swdio",
+        "update" | "UPDATE" | "Update" => "update",
         _ => first_arg,
     };
     let mut response = heapless::String::<512>::new();
@@ -569,6 +650,7 @@ fn handle_debug_command(
                 response,
                 "Available commands:\r\n\
                   !programmer help        - Show this help\r\n\
+                  !programmer update      - Reboot into USB drag-and-drop updater\r\n\
                   !programmer status      - Show CMSIS-DAP status\r\n\
                   !programmer pins        - Show SWJ pin state\r\n\
                   !programmer config      - Show SWD config\r\n\
@@ -802,6 +884,10 @@ fn handle_debug_command(
             )
             .ok();
         }
+        "update" => {
+            core::write!(response, "[update] rebooting into USB updater\r\n").ok();
+            UPDATE_REQUESTED.store(true, Ordering::Relaxed);
+        }
         _ => {
             core::write!(response, "Unknown command. Use '!programmer help'\r\n").ok();
         }
@@ -817,6 +903,21 @@ fn handle_debug_command(
 
 #[entry]
 fn main() -> ! {
+    // `!programmer update` leaves a magic in the backup domain and resets.
+    // Handle the handoff before `Peripherals::take()` (so the updater can
+    // take the PAC cleanly) and before the IWDG is started (so the updater
+    // inherits a quiet, reset-state MCU).
+    unsafe {
+        backup_domain_enable();
+        if bkp_magic() == BKP_MAGIC {
+            if bootloader_is_valid() {
+                jump_to_bootloader();
+            }
+            // No usable updater image: clear the request and boot normally.
+            bkp_set(0);
+        }
+    }
+
     let dp = pac::Peripherals::take().unwrap();
 
     // Watchdog first so even an early hang is recovered. A ~1 s no-feed
@@ -1083,6 +1184,25 @@ fn main() -> ! {
                 }
             }
         }
+
+        // 4b. `!programmer update`: flush the reply, detach USB, leave the
+        //     backup-domain magic and reset. main()'s early check then hands
+        //     the MCU to the updater image.
+        if UPDATE_REQUESTED.load(Ordering::Relaxed) {
+            for _ in 0..50 {
+                watchdog_feed();
+                usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
+                asm::delay(SYSCLK_HZ / 1000); // ~1 ms
+            }
+            PIN_USB_CONNECT.write(false);
+            asm::delay(SYSCLK_HZ / 100); // ~10 ms detached
+            unsafe {
+                backup_domain_enable();
+                bkp_set(BKP_MAGIC);
+            }
+            cortex_m::peripheral::SCB::sys_reset();
+        }
+
         while let Some(&byte) = tx_backlog.peek() {
             match uart_tx.write_u8(byte) {
                 Ok(()) => {

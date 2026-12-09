@@ -1,12 +1,14 @@
 # SSP2.1 Rust Firmware (`ssp21_rfw`)
 
 CMSIS-DAP v2 + UART-bridge firmware for the **Super Simple Prog SSP2.1**
-programmer board (STM32F103C8T6, 8 MHz crystal, no bootloader).
+programmer board (STM32F103C8T6, 8 MHz crystal). The top 20 KB of flash
+holds a USB drag-and-drop updater; the app is linked at the base of flash.
 
-Flash it once through the J2 Tag-Connect header, plug it into USB, and it
-enumerates as a driverless CMSIS-DAP probe that **probe-rs** (and OpenOCD,
-pyOCD, …) can use to program other boards, plus a CDC-ACM COM port for UART
-forwarding.
+Flash both images once through the J2 Tag-Connect header. After that, the
+app enumerates as a driverless CMSIS-DAP probe that **probe-rs** (and
+OpenOCD, pyOCD, …) can use to program other boards, plus a CDC-ACM COM port
+for UART forwarding, and `!programmer update` switches to a removable USB
+drive for app updates.
 
 ## Features
 
@@ -17,8 +19,8 @@ forwarding.
 | CDC-ACM serial port ↔ USART2, host baud/parity/stop/data honored | ✔ |
 | Driverless on Windows 10+ (MS OS 2.0 / WinUSB), Linux, macOS | ✔ |
 | Unique USB serial number from the STM32 factory UID | ✔ |
+| USB drag-and-drop updater (MSC, removable drive) | ✔ |
 | SWO capture (PA10 wired) | ✘ not implemented |
-| MSC / drag-and-drop file transfer | ✘ not implemented |
 
 The protocol core is the vendored
 [`rust-dap`](rust-dap/) crate; this crate adds the SSP2.1 board layer
@@ -61,33 +63,83 @@ Toolchain: any Rust with `thumbv7m-none-eabi` installed
 (`rustup target add thumbv7m-none-eabi`).
 
 ```console
+# app only
 cargo build --release
+
+# app + USB updater image
+cargo build --release --workspace
+
+# the .bin the updater expects (also checked in at the repo root)
+rust-objcopy -O binary \
+    target/thumbv7m-none-eabi/release/ssp21_rfw \
+    target/thumbv7m-none-eabi/release/ssp21_rfw.bin
 ```
 
-The binary lands at
-`target/thumbv7m-none-eabi/release/ssp21_rfw` (~42 KB flash, ~300 B RAM;
-fits the C8's 64 KB / 20 KB with room to spare). There is no bootloader —
-the image is linked at `0x0800_0000` and is the only thing that runs after
-reset.
+The app lands at
+`target/thumbv7m-none-eabi/release/ssp21_rfw` (~32 KB flash, ~300 B RAM;
+linked at `0x0800_0000` with a 42 KB limit). The updater image
+(`ssp21_bl`, ~17 KB) is linked at `0x0800_B000` and occupies the top 20 KB
+of the C8's 64 KB flash. The 2 KB between the app's 42 KB limit and the
+updater base is unused: it is the FAT metadata that the updater keeps in
+RAM rather than flash.
 
 ## Flashing
 
 The board is programmed through its own J2 header with any SWD probe
-(another ST-Link, a CMSIS-DAP probe, …):
+(another ST-Link, a CMSIS-DAP probe, …). Flash the updater once, then the
+app:
 
 ```console
 # with probe-rs (chip STM32F103C8Tx)
-probe-rs run --chip STM32F103C8Tx target/thumbv7m-none-eabi/release/ssp21_rfw
+probe-rs download --chip STM32F103C8Tx \
+    target/thumbv7m-none-eabi/release/ssp21_bl
+probe-rs download --chip STM32F103C8Tx \
+    target/thumbv7m-none-eabi/release/ssp21_rfw
 
 # or with st-flash
+st-flash --format elf write target/thumbv7m-none-eabi/release/ssp21_bl
 st-flash --format elf write target/thumbv7m-none-eabi/release/ssp21_rfw
 ```
 
+Use `download` for `ssp21_bl`: its reset vector lives at `0x0800_B000`,
+not the base of flash, so `probe-rs run` is only useful for the app.
 `cargo run` is configured (`.cargo/config.toml`) to invoke
-`probe-rs run --chip STM32F103C8Tx` automatically.
+`probe-rs run --chip STM32F103C8Tx` automatically for the app.
 
-> The SSP2.1 can also reprogram itself over its own USB port only if a
-> second boot stage existed — by design it does not, so use J2.
+## USB updater (drag-and-drop)
+
+After the updater image has been flashed once, the app can hand over to it:
+
+1. Open the CDC-ACM COM port and type:
+
+   ```text
+   !programmer update
+   ```
+
+2. The DAP/CDC device disappears and a removable drive named
+   `SSP2.1UPD` appears (USB product `SSP2.1 UPDATER`). No driver
+   installation is needed.
+3. Drag the app image onto the drive:
+
+   ```text
+   target/thumbv7m-none-eabi/release/ssp21_rfw.bin
+   ```
+
+   (or the `ssp21_rfw.bin` checked in at the root). The updater follows the
+   file's FAT chain, writes it at `0x0800_0000` in 1 KB pages, validates the
+   app's vector table, and resets.
+4. The DAP/CDC device comes back and runs the new app.
+
+The updater's virtual disk is 44 KB (88 × 512 B sectors); four sectors are
+FAT metadata, leaving ~42 KB of file capacity. If you unplug/replug while in
+updater mode without copying a file, the app boots normally. The updater is
+protected from app updates, so a bad app can always be recovered by
+reflashing over J2.
+
+> The updater is the safe way to replace the app; the app itself cannot
+> erase the flash region it is executing from. A power loss during an
+> update can still leave a partial app image, so use J2 for recovery in
+> that case.
 
 ## Using it with probe-rs
 
@@ -154,7 +206,9 @@ USART2 (PA2=TX, PA3=RX):
   main-loop pass, ~1 s budget) then resets the MCU so the probe
   re-enumerates instead of staying dead until a power cycle. Three red
   blinks right after plugging in mean the previous run tripped that
-  watchdog (panic or wedge).
+  watchdog (panic or wedge). In the updater image, solid red simply means
+  "updater mode"; a red blink means the copied image failed validation and
+  the updater is waiting for another file.
 - Firmware version is reported through `DAP_Info` as the crate version plus
   the git revision of this repository (`GIT_REV` from `build.rs`).
 - SWD pins are driven by direct register access (see `RawPin` in

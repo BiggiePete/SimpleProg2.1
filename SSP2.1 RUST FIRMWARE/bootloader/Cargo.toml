@@ -1,0 +1,17 @@
+[package]
+name = "ssp21_bl"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+
+# STM32F103C8T6. `rt` provides the vector table; `stm32f103` enables the
+# stm32-usbd driver through the HAL.
+stm32f1 = { version = "0.16", features = ["rt", "stm32f103"] }
+stm32f1xx-hal = { version = "0.11", features = ["stm32f103"] }
+
+usb-device = "0.3"
+usbd-storage = { version = "3.0", features = ["bbb", "scsi"] }

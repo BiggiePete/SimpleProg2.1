@@ -1,3 +1,7 @@
+[workspace]
+members = ["bootloader"]
+resolver = "2"
+
 [package]
 name = "ssp21_rfw"
 version = "0.1.0"

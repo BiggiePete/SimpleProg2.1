@@ -6,13 +6,15 @@ use std::process::Command;
 fn main() {
     println!("cargo:rerun-if-changed=build.rs");
 
-    // STM32F103C8T6: 64 KB flash @ 0x0800_0000, 20 KB SRAM @ 0x2000_0000.
-    // No bootloader: the firmware is flashed at the base of flash and is the
-    // only thing that runs after reset.
+    // STM32F103C8T6: the top 20 KB of the 64 KB flash is reserved for the
+    // USB updater (see ../bootloader). The app is linked at the base of flash
+    // and must not grow into the updater. The updater's FAT metadata costs
+    // 2 KB, so the largest image it can write is 42 KB; keep the app at or
+    // below that (the 2 KB gap before the updater is unused).
     let memory_x = "\
 MEMORY
 {
-  FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 64K
+  FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 42K
   RAM (rwx)  : ORIGIN = 0x20000000, LENGTH = 20K
 }
 ";
