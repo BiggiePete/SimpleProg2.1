@@ -33,6 +33,22 @@ static LAST_VSENSE: AtomicU8 = AtomicU8::new(2);
 /// power source — driven by the connect hook (power_smack_hook).
 static PWR_DRIVE: AtomicBool = AtomicBool::new(false);
 
+/// TXD polarity for the transistor switch (`!!invert` toggles). false =
+/// rail ON when TXD is HIGH (NPN/N-channel low-side switch). true = rail
+/// ON when TXD is LOW (PNP/P-channel high-side switch).
+static TXD_INVERT: AtomicBool = AtomicBool::new(false);
+
+/// The PA2 level that represents a given rail state, honouring the
+/// `!!invert` polarity. The transistor's output side (the actual rail)
+/// follows this with the topology the polarity message describes.
+fn rail_pin_level(rail_on: bool) -> bool {
+    if TXD_INVERT.load(Ordering::Relaxed) {
+        !rail_on
+    } else {
+        rail_on
+    }
+}
+
 /// Read PA2 and log a `[PWR]` line on every level change. Safe to call from
 /// the main loop and from the DAP yield callback (same context). Backup for
 /// the EXTI2 edge interrupt: skipped while an ISR-latched edge is waiting to
@@ -61,12 +77,12 @@ fn sample_power_sense() {
 // pin — the target must draw no more than that (screen unplugged) and PA2
 // must be the ONLY thing driving the rail while this is active.
 fn rail_on() {
-    PIN_VSENSE.output_push_pull(true);
+    PIN_VSENSE.output_push_pull(rail_pin_level(true));
     PWR_DRIVE.store(true, Ordering::Relaxed);
 }
 
 fn rail_off() {
-    PIN_VSENSE.output_push_pull(false);
+    PIN_VSENSE.output_push_pull(rail_pin_level(false));
     PWR_DRIVE.store(true, Ordering::Relaxed);
 }
 
@@ -498,6 +514,29 @@ fn handle_debug_command(
         return;
     }
 
+    // `!!invert` — toggles the TXD polarity the rail driver uses, so both
+    // transistor topologies work: NORMAL (rail ON = TXD HIGH) suits an NPN
+    // low-side switch; INVERTED (rail ON = TXD LOW) suits a PNP high-side
+    // switch. The message states which transistor kind matches the mode.
+    if cmd == "!!invert" || cmd.starts_with("!!invert ") {
+        let inverted = !TXD_INVERT.load(Ordering::Relaxed);
+        TXD_INVERT.store(inverted, Ordering::Relaxed);
+        let msg: &[u8] = if inverted {
+            b"[log] TXD polarity: INVERTED (rail ON = TXD LOW).\r\n\
+              Use a PNP high-side switch (e.g. 2N3906) or a P-channel MOSFET:\r\n\
+              emitter/source -> the SSP2.1's own 3.3V, collector/drain -> the\r\n\
+              target 3.3V wire, base/gate -> TXD through ~1k. TXD LOW = power ON.\r\n"
+        } else {
+            b"[log] TXD polarity: NORMAL (rail ON = TXD HIGH).\r\n\
+              Use an NPN low-side switch (e.g. 2N3904) or an N-channel MOSFET:\r\n\
+              emitter/source -> GND, collector/drain -> the target's GND wire,\r\n\
+              base/gate -> TXD through ~1k, target 3.3V wired straight to the\r\n\
+              SSP2.1's 3.3V. TXD HIGH = power ON.\r\n"
+        };
+        let _ = usb_serial.write(msg);
+        return;
+    }
+
     if !cmd.starts_with("!programmer") {
         return;
     }
@@ -533,7 +572,8 @@ fn handle_debug_command(
                   !programmer disconnect  - Disconnect from target\r\n\
                   !programmer diag        - Show SWD diagnostic counters\r\n\
                   !programmer swdio       - Read raw SWD pin states\r\n\
-                  !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n"
+                  !!log                   - Toggle [DAP]/[SWD] log forwarding\r\n\
+                  !!invert                - Toggle TXD polarity for the power switch\r\n"
             )
             .ok();
         }
