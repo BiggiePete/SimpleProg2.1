@@ -29,8 +29,13 @@ static USB_POLL_REQUESTED: AtomicBool = AtomicBool::new(false);
 static LAST_VSENSE: AtomicU8 = AtomicU8::new(2);
 
 /// Read PA2 and log a `[PWR]` line on every level change. Safe to call from
-/// the main loop and from the DAP yield callback (same context).
+/// the main loop and from the DAP yield callback (same context). Backup for
+/// the EXTI2 edge interrupt: skipped while an ISR-latched edge is waiting to
+/// be logged, so the same transition is never reported twice.
 fn sample_power_sense() {
+    if PWR_EDGE.load(Ordering::Relaxed) != 0 {
+        return;
+    }
     let vs = PIN_VSENSE.read() as u8;
     let prev = LAST_VSENSE.swap(vs, Ordering::Relaxed);
     if prev != vs {
@@ -112,6 +117,12 @@ const USB_VID_PID: UsbVidPid = UsbVidPid(0x6666, 0x4444);
 
 const GPIOA_BASE: usize = 0x4001_0800;
 const GPIOB_BASE: usize = 0x4001_0C00;
+/// RCC APB2 enable register (base 0x4002_1000 + 0x18) — used to enable AFIO.
+const RCC_APB2ENR: usize = 0x4002_1018;
+/// AFIO EXTICR1 (base 0x4001_0000 + 0x08) — selects the EXTI line source port.
+const AFIO_EXTICR1: usize = 0x4001_0008;
+/// EXTI register block (IMR @+0x00, RTSR @+0x08, FTSR @+0x0C, PR @+0x14).
+const EXTI_BASE: usize = 0x4001_0C00;
 
 /// Independent watchdog registers (RM0008: KR/PR/RLR) and RCC CSR (reset
 /// flags). Raw addresses, in the same spirit as [`RawPin`].
@@ -212,10 +223,17 @@ impl RawPin {
     fn input_floating(&self) {
         self.set_cnf_mode(0b0100); // CNF=01 (floating in), MODE=00 (input)
     }
-
     /// Input with internal pull-up (ODR=1 selects pull-up).
     fn input_pullup(&self) {
         self.write(true);
+        self.set_cnf_mode(0b1000); // CNF=10 (pull in), MODE=00 (input)
+    }
+
+    /// Input with internal pull-down (ODR=0 selects pull-down). Gives a
+    /// floating rail a real discharge path so the sensed level reaches LOW
+    /// promptly instead of drifting down over seconds.
+    fn input_pulldown(&self) {
+        self.write(false);
         self.set_cnf_mode(0b1000); // CNF=10 (pull in), MODE=00 (input)
     }
 
@@ -238,7 +256,7 @@ const PIN_SWCLK_SPARE: RawPin = RawPin::new(GPIOA_BASE, 5); // PA5 → T_SWCLK, 
 const PIN_SWDIO_DRIVE: RawPin = RawPin::new(GPIOB_BASE, 14); // PB14 → T_SWDIO (drive)
 const PIN_SENSE: RawPin = RawPin::new(GPIOB_BASE, 12); // PB12 ← T_SWDIO via R8
 const PIN_NRESET: RawPin = RawPin::new(GPIOB_BASE, 0); // PB0 → /RST (open drain)
-const PIN_VSENSE: RawPin = RawPin::new(GPIOA_BASE, 2); // PA2 = repurposed USART2 TX: target 3.3V power sense (floating input, never driven)
+const PIN_VSENSE: RawPin = RawPin::new(GPIOA_BASE, 2); // PA2 = repurposed USART2 TX: target 3.3V power sense (pull-down input + EXTI2 edges, never driven)
 const PIN_SWO: RawPin = RawPin::new(GPIOA_BASE, 10); // PA10 ← T_SWO, hi-Z for now
 
 // Board-local nets --------------------------------------------------------
@@ -333,6 +351,26 @@ const UART_RX_CAP: usize = 256;
 static mut UART_RX_QUEUE: Queue<u8, UART_RX_CAP> = Queue::new();
 static mut UART_RX: Option<UartRx> = None;
 static mut UART_RX_PRODUCER: Option<Producer<'static, u8>> = None;
+
+/// Power-rail edge latched by the EXTI2 ISR: 0 = none, 1 = rail fell to
+/// LOW, 2 = rail rose to HIGH. The ISR records it and returns; the main
+/// context emits the `[PWR]` log line, because the usb_log ring's lock is
+/// not ISR-safe (an ISR spinning on it would starve the watchdog).
+static PWR_EDGE: AtomicU8 = AtomicU8::new(0);
+
+#[interrupt]
+fn EXTI2() {
+    // Clear the pending bit (both edges share one EXTI line; a burst of
+    // edges collapses to the latest level, which is what we log).
+    unsafe {
+        core::ptr::write_volatile((EXTI_BASE + 0x14) as *mut u32, 1 << 2);
+    }
+    let level = PIN_VSENSE.read() as u8; // 0 = low, 1 = high
+    PWR_EDGE.store(level + 1, Ordering::Relaxed);
+    // Keep the poller's last state in sync so the backup sampler will not
+    // log the same transition again.
+    LAST_VSENSE.store(level, Ordering::Relaxed);
+}
 
 #[interrupt]
 fn USART2() {
@@ -750,15 +788,31 @@ fn main() -> ! {
     let (mut uart_tx, uart_rx) = uart.split(); // TX half is unused: PA2 is the power-sense input now
     // PA2 is repurposed this version: the UART bridge is RX-only and the
     // old TX pin is the target 3.3V power-sense input. Override the HAL's
-    // alternate-function setup with a floating input — it must NEVER be
-    // driven, the target rail is driven by someone else. (The baud-rate
-    // reconfigure path re-asserts this below, since it rewrites CRL.)
-    PIN_VSENSE.input_floating();
-    // PA2 is repurposed this version: the UART bridge is RX-only and the
-    // old TX pin is the target 3.3V power-sense input. Override the HAL's
-    // alternate-function setup with a floating input — it must NEVER be
-    // driven, the target rail is driven by someone else.
-    PIN_VSENSE.input_floating();
+    // alternate-function setup with an input that has an internal pull-down —
+    // it must NEVER be driven, the target rail is driven by someone else.
+    // (The baud-rate reconfigure path re-asserts this below, since it
+    // rewrites CRL.) The pull-down gives the rail a discharge path so the
+    // level actually drops to LOW when power goes off instead of floating
+    // down over ~8 s.
+    PIN_VSENSE.input_pulldown();
+    // EXTI2 on PA2: interrupt on both edges so every power-rail transition
+    // is captured exactly, even during long DAP transfers. Raw registers:
+    // enable the AFIO clock, route EXTI2 to port A (0), unmask the line and
+    // enable both edge triggers, then unmask the NVIC line.
+    unsafe {
+        let apb2enr = RCC_APB2ENR as *mut u32;
+        core::ptr::write_volatile(apb2enr, core::ptr::read_volatile(apb2enr) | 1); // AFIOEN
+        // EXTICR1 bits 4..7 select the EXTI2 source port; 0 = port A
+        // (the reset value, set explicitly so this works even if some
+        // other code has remapped it).
+        let exticr1 = AFIO_EXTICR1 as *mut u32;
+        core::ptr::write_volatile(exticr1, core::ptr::read_volatile(exticr1) & !(0xF << 4));
+        let exti = EXTI_BASE as *mut u32;
+        core::ptr::write_volatile(exti, core::ptr::read_volatile(exti) | (1 << 2)); // IMR
+        core::ptr::write_volatile(exti.add(2), core::ptr::read_volatile(exti.add(2)) | (1 << 2)); // RTSR (rising)
+        core::ptr::write_volatile(exti.add(3), core::ptr::read_volatile(exti.add(3)) | (1 << 2)); // FTSR (falling)
+        cortex_m::peripheral::NVIC::unmask(pac::Interrupt::EXTI2);
+    }
 
     let mut uart_rx_consumer: Consumer<'static, u8>;
     unsafe {
@@ -885,10 +939,17 @@ fn main() -> ! {
             }
         }
 
-        // 2d. Target-power sense: PA2 is wired to the target's 3.3V rail
-        //     (floating input, never driven). Every level change is logged
-        //     as [PWR] (see sample_power_sense, also called from the DAP
-        //     yield callback so long transfers don't hide edges).
+        // 2d. Target-power sense: EXTI2 latches every PA2 edge in the ISR
+        //     (no blind window during long transfers); here the latched edge
+        //     becomes a [PWR] line, and sample_power_sense stays as a backup.
+        let edge = PWR_EDGE.swap(0, Ordering::Relaxed);
+        if edge != 0 && LOG_FORWARD.load(Ordering::Relaxed) {
+            rust_dap::usb_log::log_status(if edge == 2 {
+                "[PWR] target 3.3V sense: HIGH (edge)"
+            } else {
+                "[PWR] target 3.3V sense: LOW (edge)"
+            });
+        }
         sample_power_sense();
 
         // 3. Host → target: read CDC-ACM once, then route each byte
@@ -1000,7 +1061,7 @@ fn main() -> ! {
                 // reconfigure() rewrites CRL and would put PA2 back into
                 // alternate TX mode — on the 3.3V rail that is dangerous,
                 // so the floating-input sense config is re-asserted here.
-                PIN_VSENSE.input_floating();
+                PIN_VSENSE.input_pulldown();
                 if applied {
                     lc_key_last = lc_key;
                 }
