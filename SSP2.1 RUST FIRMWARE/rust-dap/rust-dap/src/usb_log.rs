@@ -209,6 +209,15 @@ pub(crate) fn log_swd_transfer(request: u8, ack: u8, data: u32, is_read: bool) {
     line.emit();
 }
 
+/// Caller-supplied status line, e.g. `[PWR] target 3.3V sense: HIGH`.
+/// Flows through the same atomic ring as [DAP]/[SWD] so it is never torn by
+/// concurrent endpoint writes.
+pub fn log_status(text: &str) {
+    let mut line = LogLine::new();
+    write!(line, "{text}").ok();
+    line.emit();
+}
+
 /// One executed CMSIS-DAP command: `[DAP] c=<cmd> n=<request bytes consumed>
 /// g=<response bytes generated> d=<first response bytes, hex>`.
 pub(crate) fn log_dap_command(

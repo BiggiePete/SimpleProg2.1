@@ -16,12 +16,33 @@
 #![no_main]
 
 use core::ptr::{addr_of, addr_of_mut};
-use core::sync::atomic::{AtomicBool, Ordering};
+use core::sync::atomic::{AtomicBool, AtomicU8, Ordering};
 
 use cortex_m::asm;
 
 // Global flag to request USB polling during long DAP operations
 static USB_POLL_REQUESTED: AtomicBool = AtomicBool::new(false);
+
+/// Target-power sense state (PA2): 0 = low, 1 = high, 2 = never sampled.
+/// Sampled from both the main loop and the DAP yield callback, so an edge
+/// during a long flash transfer is not missed.
+static LAST_VSENSE: AtomicU8 = AtomicU8::new(2);
+
+/// Read PA2 and log a `[PWR]` line on every level change. Safe to call from
+/// the main loop and from the DAP yield callback (same context).
+fn sample_power_sense() {
+    let vs = PIN_VSENSE.read() as u8;
+    let prev = LAST_VSENSE.swap(vs, Ordering::Relaxed);
+    if prev != vs {
+        if LOG_FORWARD.load(Ordering::Relaxed) {
+            rust_dap::usb_log::log_status(if vs == 1 {
+                "[PWR] target 3.3V sense: HIGH"
+            } else {
+                "[PWR] target 3.3V sense: LOW"
+            });
+        }
+    }
+}
 
 // Forward the [DAP]/[SWD] diagnostic log to the CDC-ACM port. Off by
 // default so the port is clean for target UART traffic; toggled with
@@ -49,11 +70,14 @@ fn usb_poll_callback(_transfers_done: u32) {
     USB_POLL_REQUESTED.store(true, Ordering::Relaxed);
     // Also flush any pending response directly
     usb_dap_flush();
+    // Sample the target-power rail here too: long TransferBlocks block the
+    // main loop for their whole duration, and an edge during that window
+    // would otherwise only be caught after the transfer ends.
+    sample_power_sense();
 }
 
 use cortex_m_rt::entry;
 use heapless::spsc::{Consumer, Producer, Queue};
-use nb::Error as NbError;
 // `pac::interrupt` provides both the `#[interrupt]` attribute macro and the
 // `interrupt::USART2` enum variant the macro's expansion checks against.
 use stm32f1xx_hal::pac::{self, interrupt};
@@ -214,6 +238,7 @@ const PIN_SWCLK_SPARE: RawPin = RawPin::new(GPIOA_BASE, 5); // PA5 → T_SWCLK, 
 const PIN_SWDIO_DRIVE: RawPin = RawPin::new(GPIOB_BASE, 14); // PB14 → T_SWDIO (drive)
 const PIN_SENSE: RawPin = RawPin::new(GPIOB_BASE, 12); // PB12 ← T_SWDIO via R8
 const PIN_NRESET: RawPin = RawPin::new(GPIOB_BASE, 0); // PB0 → /RST (open drain)
+const PIN_VSENSE: RawPin = RawPin::new(GPIOA_BASE, 2); // PA2 = repurposed USART2 TX: target 3.3V power sense (floating input, never driven)
 const PIN_SWO: RawPin = RawPin::new(GPIOA_BASE, 10); // PA10 ← T_SWO, hi-Z for now
 
 // Board-local nets --------------------------------------------------------
@@ -605,11 +630,13 @@ fn handle_debug_command(
                   SWDIO drive PB14: {}\r\n\
                   SWCLK      PB13: {}\r\n\
                   nRESET     PB0: {}\r\n\
+                  3.3V sense PA2: {} (target power rail)\r\n\
                   (sense=1 means target is pulling SWDIO high)\r\n",
                 sense as u8,
                 drive as u8,
                 clk as u8,
-                nrst as u8
+                nrst as u8,
+                PIN_VSENSE.read() as u8
             )
             .ok();
         }
@@ -720,7 +747,18 @@ fn main() -> ! {
     // masked in the NVIC, so without this unmask the RX ISR never runs
     // and the UART bridge would receive nothing at all.
     unsafe { cortex_m::peripheral::NVIC::unmask(pac::Interrupt::USART2) };
-    let (mut uart_tx, uart_rx) = uart.split();
+    let (mut uart_tx, uart_rx) = uart.split(); // TX half is unused: PA2 is the power-sense input now
+    // PA2 is repurposed this version: the UART bridge is RX-only and the
+    // old TX pin is the target 3.3V power-sense input. Override the HAL's
+    // alternate-function setup with a floating input — it must NEVER be
+    // driven, the target rail is driven by someone else. (The baud-rate
+    // reconfigure path re-asserts this below, since it rewrites CRL.)
+    PIN_VSENSE.input_floating();
+    // PA2 is repurposed this version: the UART bridge is RX-only and the
+    // old TX pin is the target 3.3V power-sense input. Override the HAL's
+    // alternate-function setup with a floating input — it must NEVER be
+    // driven, the target rail is driven by someone else.
+    PIN_VSENSE.input_floating();
 
     let mut uart_rx_consumer: Consumer<'static, u8>;
     unsafe {
@@ -847,6 +885,12 @@ fn main() -> ! {
             }
         }
 
+        // 2d. Target-power sense: PA2 is wired to the target's 3.3V rail
+        //     (floating input, never driven). Every level change is logged
+        //     as [PWR] (see sample_power_sense, also called from the DAP
+        //     yield callback so long transfers don't hide edges).
+        sample_power_sense();
+
         // 3. Host → target: read CDC-ACM once, then route each byte
         //    either to the UART bridge or to the debug command parser.
         //    (Reading twice in a row would starve the second reader:
@@ -878,23 +922,20 @@ fn main() -> ! {
                             usb_dev.poll(&mut [&mut usb_serial, &mut usb_dap]);
                         }
                     } else {
-                        // Normal UART bridge traffic.
+                        // Normal UART bridge traffic: discarded, the bridge
+                        // TX direction is gone this version (PA2 = power
+                        // sense input now).
                         tx_backlog.enqueue(byte).ok();
                     }
                 }
             }
         }
-        while let Some(&byte) = tx_backlog.peek() {
-            match uart_tx.write_u8(byte) {
-                Ok(()) => {
-                    tx_backlog.dequeue();
-                }
-                Err(NbError::WouldBlock) => break,
-                Err(NbError::Other(_)) => {
-                    tx_backlog.dequeue(); // framing/overrun: drop the byte
-                }
-            }
-        }
+        // Host → target UART out is REMOVED this version: PA2 (the old
+        // USART2 TX) is repurposed as the target 3.3V power-sense input, so
+        // bytes enqueued here would have nowhere to go. The backlog is
+        // simply drained instead of written to the dead USART.
+        while let Some(_) = tx_backlog.dequeue() {}
+        let _ = &tx_backlog;
 
         // 4. Target → host: IRQ-captured bytes → staging → CDC IN. The staging
         //    queue holds bytes that arrive while the USB IN buffer is full, so
@@ -956,6 +997,10 @@ fn main() -> ! {
                 let cfg = uart_config_from_line_coding(lc);
                 let applied = serial::reconfigure(&mut uart_tx, &mut rx, cfg, &clocks).is_ok();
                 unsafe { addr_of_mut!(UART_RX).write(Some(rx)) };
+                // reconfigure() rewrites CRL and would put PA2 back into
+                // alternate TX mode — on the 3.3V rail that is dangerous,
+                // so the floating-input sense config is re-asserted here.
+                PIN_VSENSE.input_floating();
                 if applied {
                     lc_key_last = lc_key;
                 }
