@@ -38,6 +38,11 @@ static PWR_DRIVE: AtomicBool = AtomicBool::new(false);
 /// ON when TXD is LOW (PNP/P-channel high-side switch).
 static TXD_INVERT: AtomicBool = AtomicBool::new(false);
 
+/// The intended rail state of the last rail_on()/rail_off() call (or the
+/// `!!invert` re-assert). `!!invert` re-drives this level with the new
+/// polarity so the wire visibly changes when the flag flips.
+static LAST_RAIL_ON: AtomicBool = AtomicBool::new(true);
+
 /// The PA2 level that represents a given rail state, honouring the
 /// `!!invert` polarity. The transistor's output side (the actual rail)
 /// follows this with the topology the polarity message describes.
@@ -77,11 +82,13 @@ fn sample_power_sense() {
 // pin — the target must draw no more than that (screen unplugged) and PA2
 // must be the ONLY thing driving the rail while this is active.
 fn rail_on() {
+    LAST_RAIL_ON.store(true, Ordering::Relaxed);
     PIN_VSENSE.output_push_pull(rail_pin_level(true));
     PWR_DRIVE.store(true, Ordering::Relaxed);
 }
 
 fn rail_off() {
+    LAST_RAIL_ON.store(false, Ordering::Relaxed);
     PIN_VSENSE.output_push_pull(rail_pin_level(false));
     PWR_DRIVE.store(true, Ordering::Relaxed);
 }
@@ -521,6 +528,13 @@ fn handle_debug_command(
     if cmd == "!!invert" || cmd.starts_with("!!invert ") {
         let inverted = !TXD_INVERT.load(Ordering::Relaxed);
         TXD_INVERT.store(inverted, Ordering::Relaxed);
+        // Re-apply the current intended rail state with the new polarity,
+        // driving the pin immediately — flipping the flag is how the
+        // transistor stage gets bench-tested, so the wire must move.
+        let on = LAST_RAIL_ON.load(Ordering::Relaxed);
+        PIN_VSENSE.output_push_pull(rail_pin_level(on));
+        PWR_DRIVE.store(true, Ordering::Relaxed);
+        let level = rail_pin_level(on);
         let msg: &[u8] = if inverted {
             b"[log] TXD polarity: INVERTED (rail ON = TXD LOW).\r\n\
               Use a PNP high-side switch (e.g. 2N3906) or a P-channel MOSFET:\r\n\
@@ -534,6 +548,15 @@ fn handle_debug_command(
               SSP2.1's 3.3V. TXD HIGH = power ON.\r\n"
         };
         let _ = usb_serial.write(msg);
+        let mut line = heapless::String::<96>::new();
+        core::write!(
+            line,
+            "[log] TXD now driven to {} (rail {} with this polarity)\r\n",
+            if level { "HIGH" } else { "LOW" },
+            if on { "ON" } else { "OFF" }
+        )
+        .ok();
+        let _ = usb_serial.write(line.as_bytes());
         return;
     }
 
