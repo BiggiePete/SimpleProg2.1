@@ -130,6 +130,11 @@ pub struct DapConfig {
     /// `CmsisDap::process()` is still executing. The argument is reserved
     /// for future use (transfers completed); current callers pass zero.
     pub yield_callback: Option<fn(u32)>,
+    /// Optional callback invoked at the start of DAP_Connect, *before* the
+    /// transport connects. Used by the SSP2.1 to reproduce the vendor tool's
+    /// attach behaviour: power-cycle the target rail so the SWD sequence
+    /// that follows talks to a freshly booted chip.
+    pub connect_callback: Option<fn()>,
 }
 
 impl Default for DapConfig {
@@ -143,6 +148,7 @@ impl Default for DapConfig {
             match_retry_count: 5,
             core_clock_hz: 125_000_000,
             yield_callback: None,
+            connect_callback: None,
         }
     }
 }

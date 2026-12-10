@@ -210,6 +210,12 @@ impl Dispatcher {
             2 => ConnectPort::Jtag,
             _ => return Err(DapError::InvalidCommand),
         };
+        // Firmware hook: runs before the transport connects, so an attach
+        // ritual (e.g. power-cycling the target rail) happens right before
+        // the SWD line reset that follows.
+        if let Some(hook) = self.config.connect_callback {
+            hook();
+        }
         // Per spec the response is 0 when the connection failed.
         response[0] = match transport.connect(port, &self.config) {
             Ok(active) => {

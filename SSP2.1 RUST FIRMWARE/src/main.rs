@@ -28,12 +28,19 @@ static USB_POLL_REQUESTED: AtomicBool = AtomicBool::new(false);
 /// during a long flash transfer is not missed.
 static LAST_VSENSE: AtomicU8 = AtomicU8::new(2);
 
+/// True while PA2 is configured as a power driver (output) rather than a
+/// sense input. While it is on, the SSP2.1 itself is the target's only
+/// power source — driven by the connect hook (power_smack_hook).
+static PWR_DRIVE: AtomicBool = AtomicBool::new(false);
+
 /// Read PA2 and log a `[PWR]` line on every level change. Safe to call from
 /// the main loop and from the DAP yield callback (same context). Backup for
 /// the EXTI2 edge interrupt: skipped while an ISR-latched edge is waiting to
 /// be logged, so the same transition is never reported twice.
 fn sample_power_sense() {
-    if PWR_EDGE.load(Ordering::Relaxed) != 0 {
+    // While PA2 is a power driver the pin level is our own doing; edges are
+    // still sensed (and logged) by the EXTI2 ISR.
+    if PWR_DRIVE.load(Ordering::Relaxed) || PWR_EDGE.load(Ordering::Relaxed) != 0 {
         return;
     }
     let vs = PIN_VSENSE.read() as u8;
@@ -47,6 +54,26 @@ fn sample_power_sense() {
             });
         }
     }
+}
+
+// Target-rail power driving through PA2 (fired by the DAP_Connect hook).
+// GPIO current limits apply: ~8 mA comfortable, 25 mA absolute maximum per
+// pin — the target must draw no more than that (screen unplugged) and PA2
+// must be the ONLY thing driving the rail while this is active.
+fn rail_on() {
+    PIN_VSENSE.output_push_pull(true);
+    PWR_DRIVE.store(true, Ordering::Relaxed);
+}
+
+fn rail_off() {
+    PIN_VSENSE.output_push_pull(false);
+    PWR_DRIVE.store(true, Ordering::Relaxed);
+}
+
+#[allow(dead_code)] // kept for future manual control; the connect hook drives on/off/on itself
+fn rail_release_to_sense() {
+    PIN_VSENSE.input_pulldown();
+    PWR_DRIVE.store(false, Ordering::Relaxed);
 }
 
 // Forward the [DAP]/[SWD] diagnostic log to the CDC-ACM port. Off by
@@ -851,6 +878,8 @@ fn main() -> ! {
 
     // Set yield callback for USB polling during long TransferBlock operations
     usb_dap.dispatcher_mut().config_mut().yield_callback = Some(usb_poll_callback);
+    // Fire the power smack on every DAP_Connect, before the SWD sequence
+    usb_dap.dispatcher_mut().config_mut().connect_callback = Some(power_smack_hook);
 
     let mut usb_dev = UsbDeviceBuilder::new(&usb_bus, USB_VID_PID)
         .device_class(0xEF) // Miscellaneous ...
@@ -889,6 +918,22 @@ fn main() -> ! {
     let mut led_active = false;
     let mut activity = 0u32;
     let mut read_buf = [0u8; 64];
+
+    // Reproduce the vendor tool's attach behaviour over PA2: smack the
+    // target rail ON 33 ms / OFF 110 ms / ON 33 ms so the SWD sequence that
+    // follows DAP_Connect talks to a freshly booted chip. GPIO current
+    // limits apply — see rail_on().
+    fn power_smack_hook() {
+        rail_on();
+        asm::delay(SYSCLK_HZ / 1000 * 33);
+        rail_off();
+        asm::delay(SYSCLK_HZ / 1000 * 110);
+        rail_on();
+        asm::delay(SYSCLK_HZ / 1000 * 33);
+        // Rail stays ON: from here the target is powered by PA2 and the
+        // host's connect sequence (line reset, 0xE79E, DPIDR) runs against
+        // a freshly booted chip. EXTI2 logs every edge as [PWR] (edge).
+    }
 
     // Debug command parser state for !programmer commands on CDC-ACM
     let mut debug_cmd_buf = [0u8; 64];
