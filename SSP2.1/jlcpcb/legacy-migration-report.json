@@ -1,0 +1,1445 @@
+{
+  "version": 1,
+  "generations": [
+    {
+      "generation_id": "54ae31a3442fcee07eab0f808e461967b799d1043498a67bd8c48fda86c920bd",
+      "database": "jlcpcb/project.db",
+      "source_digests": [
+        "3de02fdbaeff562ea04d34f9680dd23b256cf3d4946f6924ae93663614fab235"
+      ],
+      "observations": [
+        {
+          "board_name": "Super Simple Prog.kicad_pcb",
+          "rows": [
+            {
+              "reference": "D2",
+              "legacy_value": "C2297",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "D2",
+                "Green",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "D1",
+              "legacy_value": "C2296",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "D1",
+                "Yellow",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C7",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "2ad97a51-fa3a-4222-889e-3a865cb72296"
+              ],
+              "identity": [
+                "C7",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "J2",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [
+                "2c736d37-b7a9-4f5a-ba05-3dff2a0fc8cf"
+              ],
+              "identity": [
+                "J2",
+                "~",
+                "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical",
+                true,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R2",
+              "legacy_value": "C25803",
+              "native_value": "C25803",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "3d3a1436-cd09-471e-9a2e-93e41947e158"
+              ],
+              "identity": [
+                "R2",
+                "100kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R4",
+              "legacy_value": "C23162",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "72b1a17c-21b5-4ea6-acb3-67174029558a"
+              ],
+              "identity": [
+                "R4",
+                "4.7kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R1",
+              "legacy_value": "C25803",
+              "native_value": "C25803",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "498f0ff3-5fb2-4ee2-b038-68694130f375"
+              ],
+              "identity": [
+                "R1",
+                "100kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C4",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "50fd51a9-c8ec-4a7f-8daa-7342fb036d6c"
+              ],
+              "identity": [
+                "C4",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "X1",
+              "legacy_value": "C400090",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "60b5c991-88d1-42b0-8bb8-69d71eac3ba8"
+              ],
+              "identity": [
+                "X1",
+                "TAXM8M4RDBCCT2T",
+                "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C3",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "7a9b59a6-538c-4157-8be4-bcb0bd8a866b"
+              ],
+              "identity": [
+                "C3",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "SW1",
+              "legacy_value": "C128958",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "ca530138-e0ee-414f-8c03-04b229a00bce"
+              ],
+              "identity": [
+                "SW1",
+                "K3-2268D-F1",
+                "SW-TH_K3-2268D-F1",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "U1",
+              "legacy_value": "C8734",
+              "native_value": "C8734",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "ae04649d-a4bd-4e83-86e5-9a2e6d44f982"
+              ],
+              "identity": [
+                "U1",
+                "STM32F103C8T6",
+                "LQFP-48_7x7mm_P0.5mm",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C5",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "aebeafa9-3454-4382-a065-2268bc252a03"
+              ],
+              "identity": [
+                "C5",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R7",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R7",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R6",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R6",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C6",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "bc09e9f0-27fc-4a59-91e2-a272c7603524"
+              ],
+              "identity": [
+                "C6",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R5",
+              "legacy_value": "C23162",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R5",
+                "4.7kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C1",
+              "legacy_value": "C1547",
+              "native_value": "C1547",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e5c67423-6317-4433-82a9-f07c9fad3e8f"
+              ],
+              "identity": [
+                "C1",
+                "12pF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R3",
+              "legacy_value": "C25804",
+              "native_value": "C25804",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e774abd4-871c-4b20-91d7-caca3fee7ed2"
+              ],
+              "identity": [
+                "R3",
+                "10kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C2",
+              "legacy_value": "C1547",
+              "native_value": "C1547",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "f0bf5a25-cf49-4fd2-aa7b-cee3f5c50467"
+              ],
+              "identity": [
+                "C2",
+                "12pF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C9",
+              "legacy_value": "C52923",
+              "native_value": "C52923",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "12aed765-11d8-450e-b3d8-328774654886"
+              ],
+              "identity": [
+                "C9",
+                "1uF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R10",
+              "legacy_value": "C25804",
+              "native_value": "C25804",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "1d59aa83-168e-4037-be8d-2303aed51836"
+              ],
+              "identity": [
+                "R10",
+                "10kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "D3",
+              "legacy_value": "C2297",
+              "native_value": "C2297",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "2de1e0cc-1f0f-4a37-a5c2-e3253ac61f5d"
+              ],
+              "identity": [
+                "D3",
+                "Green",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R13",
+              "legacy_value": "C22843",
+              "native_value": "C22843",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "3decf4f6-ad08-417f-907f-0bab0881e7d1"
+              ],
+              "identity": [
+                "R13",
+                "1.5kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R8",
+              "legacy_value": "C22775",
+              "native_value": "C22775",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "40864638-4d07-4374-a2e1-4af47fdcda68"
+              ],
+              "identity": [
+                "R8",
+                "100Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "J4",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [
+                "51713266-bb07-49c8-95af-8c77f65bb16c"
+              ],
+              "identity": [
+                "J4",
+                "Conn_01x02_Pin",
+                "PinHeader_1x02_P2.54mm_Vertical",
+                false,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C8",
+              "legacy_value": "C52923",
+              "native_value": "C52923",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "58549976-9841-402b-aff2-3706a06eb9ab"
+              ],
+              "identity": [
+                "C8",
+                "1uF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R14",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "5bc2a142-0bd0-4d58-bb23-ad2b04fd7cc6"
+              ],
+              "identity": [
+                "R14",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "Q1",
+              "legacy_value": "C6749",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "6c6c2db2-cb3b-4a68-8906-cbbd12d044c4"
+              ],
+              "identity": [
+                "Q1",
+                "S9013 J3",
+                "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R9",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "8f02fa58-85ce-42d7-88ea-7cf45e90c78e"
+              ],
+              "identity": [
+                "R9",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "D4",
+              "legacy_value": "C84256",
+              "native_value": "C84256",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "a33ba250-b150-4e61-b3b4-1df1e3ec4d22"
+              ],
+              "identity": [
+                "D4",
+                "Red",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R11",
+              "legacy_value": "C22775",
+              "native_value": "C22775",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "cef20224-8890-411e-9d49-229ee9cc5107"
+              ],
+              "identity": [
+                "R11",
+                "100Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "R12",
+              "legacy_value": "C23153",
+              "native_value": "C23153",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "dd0a4a76-e1b9-4393-a4ef-34480c5cbfe8"
+              ],
+              "identity": [
+                "R12",
+                "39kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "C10",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e5544f7d-f6ee-4d2b-8d47-f966262a7550"
+              ],
+              "identity": [
+                "C10",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "U2",
+              "legacy_value": "C5370990",
+              "native_value": "C5370990",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "ef77581a-1b2b-4e5a-9cab-4936f07444c9"
+              ],
+              "identity": [
+                "U2",
+                "TPLP5907MFX-3.3",
+                "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "U3",
+              "legacy_value": "C18078189",
+              "native_value": "C18078189",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "f151a773-8b5a-4ee6-bb13-0c52c5bd3441"
+              ],
+              "identity": [
+                "U3",
+                "BX-IDC2.54-2-5PWZ",
+                "CONN-TH_10P-P2.54_3020-10-0200-00",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "J3",
+              "legacy_value": "C492401",
+              "native_value": "C492401",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "29cdb9a2-8292-457c-885b-af41a620d4e9"
+              ],
+              "identity": [
+                "J3",
+                "Conn_01x02_Pin",
+                "PinHeader_1x02_P2.54mm_Vertical",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "U4",
+              "legacy_value": "C2939557",
+              "native_value": "C2939557",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "8e9a63f2-5c86-49a6-8f92-a96d033281bb"
+              ],
+              "identity": [
+                "U4",
+                "USB-106-W-FE",
+                "USB-A-TH_USB-106",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence",
+              "provenance_order": 1797986698498776900
+            },
+            {
+              "reference": "JP1",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [],
+              "identity": [
+                "JP1",
+                "SolderJumper_2_Bridged",
+                "SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
+                true,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID",
+              "provenance_order": 1797986698498776900
+            }
+          ]
+        },
+        {
+          "board_name": "Super Simple Prog.kicad_pcb",
+          "rows": [
+            {
+              "reference": "D2",
+              "legacy_value": "C2297",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "D2",
+                "Green",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "D1",
+              "legacy_value": "C2296",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "D1",
+                "Yellow",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "C7",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "2ad97a51-fa3a-4222-889e-3a865cb72296"
+              ],
+              "identity": [
+                "C7",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "J2",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [
+                "2c736d37-b7a9-4f5a-ba05-3dff2a0fc8cf"
+              ],
+              "identity": [
+                "J2",
+                "~",
+                "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical",
+                true,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID"
+            },
+            {
+              "reference": "R2",
+              "legacy_value": "C25803",
+              "native_value": "C25803",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "3d3a1436-cd09-471e-9a2e-93e41947e158"
+              ],
+              "identity": [
+                "R2",
+                "100kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R4",
+              "legacy_value": "C23162",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "72b1a17c-21b5-4ea6-acb3-67174029558a"
+              ],
+              "identity": [
+                "R4",
+                "4.7kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "R1",
+              "legacy_value": "C25803",
+              "native_value": "C25803",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "498f0ff3-5fb2-4ee2-b038-68694130f375"
+              ],
+              "identity": [
+                "R1",
+                "100kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "C4",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "50fd51a9-c8ec-4a7f-8daa-7342fb036d6c"
+              ],
+              "identity": [
+                "C4",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "X1",
+              "legacy_value": "C400090",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "60b5c991-88d1-42b0-8bb8-69d71eac3ba8"
+              ],
+              "identity": [
+                "X1",
+                "TAXM8M4RDBCCT2T",
+                "CRYSTAL-SMD_4P-L3.2-W2.5-BL",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "C3",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "7a9b59a6-538c-4157-8be4-bcb0bd8a866b"
+              ],
+              "identity": [
+                "C3",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "SW1",
+              "legacy_value": "C128958",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "ca530138-e0ee-414f-8c03-04b229a00bce"
+              ],
+              "identity": [
+                "SW1",
+                "K3-2268D-F1",
+                "SW-TH_K3-2268D-F1",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "U1",
+              "legacy_value": "C8734",
+              "native_value": "C8734",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "ae04649d-a4bd-4e83-86e5-9a2e6d44f982"
+              ],
+              "identity": [
+                "U1",
+                "STM32F103C8T6",
+                "LQFP-48_7x7mm_P0.5mm",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "C5",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "aebeafa9-3454-4382-a065-2268bc252a03"
+              ],
+              "identity": [
+                "C5",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R7",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R7",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "R6",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R6",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "C6",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "bc09e9f0-27fc-4a59-91e2-a272c7603524"
+              ],
+              "identity": [
+                "C6",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R5",
+              "legacy_value": "C23162",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [],
+              "identity": [
+                "R5",
+                "4.7kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "C1",
+              "legacy_value": "C1547",
+              "native_value": "C1547",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e5c67423-6317-4433-82a9-f07c9fad3e8f"
+              ],
+              "identity": [
+                "C1",
+                "12pF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R3",
+              "legacy_value": "C25804",
+              "native_value": "C25804",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e774abd4-871c-4b20-91d7-caca3fee7ed2"
+              ],
+              "identity": [
+                "R3",
+                "10kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "C2",
+              "legacy_value": "C1547",
+              "native_value": "C1547",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "f0bf5a25-cf49-4fd2-aa7b-cee3f5c50467"
+              ],
+              "identity": [
+                "C2",
+                "12pF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "C9",
+              "legacy_value": "C52923",
+              "native_value": "C52923",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "12aed765-11d8-450e-b3d8-328774654886"
+              ],
+              "identity": [
+                "C9",
+                "1uF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R10",
+              "legacy_value": "C25804",
+              "native_value": "C25804",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "1d59aa83-168e-4037-be8d-2303aed51836"
+              ],
+              "identity": [
+                "R10",
+                "10kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "D3",
+              "legacy_value": "C2297",
+              "native_value": "C2297",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "2de1e0cc-1f0f-4a37-a5c2-e3253ac61f5d"
+              ],
+              "identity": [
+                "D3",
+                "Green",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R13",
+              "legacy_value": "C22843",
+              "native_value": "C22843",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "3decf4f6-ad08-417f-907f-0bab0881e7d1"
+              ],
+              "identity": [
+                "R13",
+                "1.5kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R8",
+              "legacy_value": "C22775",
+              "native_value": "C22775",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "40864638-4d07-4374-a2e1-4af47fdcda68"
+              ],
+              "identity": [
+                "R8",
+                "100Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "J4",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [
+                "51713266-bb07-49c8-95af-8c77f65bb16c"
+              ],
+              "identity": [
+                "J4",
+                "Conn_01x02_Pin",
+                "PinHeader_1x02_P2.54mm_Vertical",
+                false,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID"
+            },
+            {
+              "reference": "C8",
+              "legacy_value": "C52923",
+              "native_value": "C52923",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "58549976-9841-402b-aff2-3706a06eb9ab"
+              ],
+              "identity": [
+                "C8",
+                "1uF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R14",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "5bc2a142-0bd0-4d58-bb23-ad2b04fd7cc6"
+              ],
+              "identity": [
+                "R14",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "Q1",
+              "legacy_value": "C6749",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "6c6c2db2-cb3b-4a68-8906-cbbd12d044c4"
+              ],
+              "identity": [
+                "Q1",
+                "S9013 J3",
+                "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "R9",
+              "legacy_value": "C22962",
+              "native_value": null,
+              "status": "obsolete",
+              "disposition": "obsolete",
+              "component_ids": [
+                "8f02fa58-85ce-42d7-88ea-7cf45e90c78e"
+              ],
+              "identity": [
+                "R9",
+                "220Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "historical tuple is obsolete for the current board"
+            },
+            {
+              "reference": "D4",
+              "legacy_value": "C84256",
+              "native_value": "C84256",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "a33ba250-b150-4e61-b3b4-1df1e3ec4d22"
+              ],
+              "identity": [
+                "D4",
+                "Red",
+                "D_0805",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R11",
+              "legacy_value": "C22775",
+              "native_value": "C22775",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "cef20224-8890-411e-9d49-229ee9cc5107"
+              ],
+              "identity": [
+                "R11",
+                "100Ω",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "R12",
+              "legacy_value": "C23153",
+              "native_value": "C23153",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "dd0a4a76-e1b9-4393-a4ef-34480c5cbfe8"
+              ],
+              "identity": [
+                "R12",
+                "39kΩ",
+                "R_0603",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "C10",
+              "legacy_value": "C1525",
+              "native_value": "C1525",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "e5544f7d-f6ee-4d2b-8d47-f966262a7550"
+              ],
+              "identity": [
+                "C10",
+                "100nF",
+                "C_0402",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "U2",
+              "legacy_value": "C5370990",
+              "native_value": "C5370990",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "ef77581a-1b2b-4e5a-9cab-4936f07444c9"
+              ],
+              "identity": [
+                "U2",
+                "TPLP5907MFX-3.3",
+                "SOT-23-5_L2.9-W1.6-P0.95-LS2.8-BR",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "U3",
+              "legacy_value": "C18078189",
+              "native_value": "C18078189",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "f151a773-8b5a-4ee6-bb13-0c52c5bd3441"
+              ],
+              "identity": [
+                "U3",
+                "BX-IDC2.54-2-5PWZ",
+                "CONN-TH_10P-P2.54_3020-10-0200-00",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "J3",
+              "legacy_value": "C492401",
+              "native_value": "C492401",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "29cdb9a2-8292-457c-885b-af41a620d4e9"
+              ],
+              "identity": [
+                "J3",
+                "Conn_01x02_Pin",
+                "PinHeader_1x02_P2.54mm_Vertical",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "U4",
+              "legacy_value": "C2939557",
+              "native_value": "C2939557",
+              "status": "accounted",
+              "disposition": "already_matches",
+              "component_ids": [
+                "8e9a63f2-5c86-49a6-8f92-a96d033281bb"
+              ],
+              "identity": [
+                "U4",
+                "USB-106-W-FE",
+                "USB-A-TH_USB-106",
+                false,
+                false
+              ],
+              "reason": "explicit native assignment takes precedence"
+            },
+            {
+              "reference": "JP1",
+              "legacy_value": "",
+              "native_value": null,
+              "status": "ignored",
+              "disposition": "invalid_legacy",
+              "component_ids": [],
+              "identity": [
+                "JP1",
+                "SolderJumper_2_Bridged",
+                "SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm",
+                true,
+                true
+              ],
+              "reason": "legacy value is not a valid LCSC ID"
+            }
+          ]
+        }
+      ],
+      "override_messages": [],
+      "known_override_messages": []
+    }
+  ]
+}
